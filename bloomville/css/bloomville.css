@@ -354,3 +354,15 @@
 
 .bv-cmem img.chibi { border: 0; border-radius: 0; box-shadow: none; aspect-ratio: auto; height: auto; filter: drop-shadow(0 3px 3px rgba(40,60,20,.4)); }
 .bv-cmem:has(.chibi) { transform: translate(-50%, -88%); }
+
+/* Review build: unfinished and simulated features must read differently. */
+.bv-hub-list { padding: 0; }
+.bv-card:disabled { cursor: default; }
+.bv-card:disabled img { opacity: .48; }
+.review-game-note, .review-status {
+  color: #624826;
+  background: #fff4e3;
+  border-radius: 8px;
+  padding: 5px 8px;
+}
+.review-game-note { margin: 0; font-size: .82rem; line-height: 1.4; }

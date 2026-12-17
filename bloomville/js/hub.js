@@ -2,9 +2,9 @@
 (function () {
   function card(g) {
     const soon = g.status !== 'play';
-    return `<button class="bv-card bv-card-${g.layout}${soon ? ' is-soon' : ''}" data-game="${g.id}" aria-label="${g.name}">
+    return `<button class="bv-card bv-card-${g.layout}${soon ? ' is-soon' : ''}" data-game="${g.id}" aria-label="${g.name}${soon ? ' - Sắp ra mắt' : g.id === 'chybuddy' ? ' - Bản thử AI' : ''}"${soon ? ' disabled' : ''} type="button">
       <img src="${g.img}" alt="${g.name}" draggable="false" />
-      ${soon ? '<span class="bv-soon">Sắp ra mắt</span>' : ''}
+      ${soon ? '<span class="bv-soon">Sắp ra mắt</span>' : g.id === 'chybuddy' ? '<span class="bv-soon">Bản thử AI</span>' : ''}
     </button>`;
   }
 
@@ -31,7 +31,7 @@
 
   document.addEventListener('click', e => {
     const c = e.target.closest('.bv-card');
-    if (c) openGame(c.dataset.game);
+    if (c && !c.disabled) openGame(c.dataset.game);
   });
 
   renderHub();

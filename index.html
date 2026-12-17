@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="css/screens.css" />
   <link rel="stylesheet" href="css/extra.css?v=33" />
   <link rel="stylesheet" href="css/upgrade.css?v=5" />
-  <link rel="stylesheet" href="bloomville/css/bloomville.css?v=18" />
+  <link rel="stylesheet" href="bloomville/css/bloomville.css?v=19" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
@@ -281,17 +281,8 @@
               <img src="assets/mascots/chy_waving.png" alt="ChY" />
             </div>
             <h2>Chào mừng bạn trở lại!</h2>
-            <div class="form-group">
-              <input type="text" placeholder="Email hoặc tên đăng nhập" class="inp" value="huonggiang@student.edu.vn" />
-            </div>
-            <div class="form-group">
-              <input type="password" placeholder="Mật khẩu" class="inp" value="••••••••" />
-            </div>
-            <button class="btn-primary btn-block" onclick="showScreen('screen-home')">Đăng nhập</button>
-            <div class="login-divider"><span>hoặc tiếp tục với</span></div>
-            <button class="btn-social" onclick="showScreen('screen-home')"><span>🌐</span> Tài khoản Google Sinh viên</button>
-            <button class="btn-social" onclick="showScreen('screen-home')"><span>🎓</span> Cổng thông tin trường Đại học</button>
-            <p class="login-footer">Chưa có tài khoản? <a href="#" onclick="event.preventDefault(); showScreen('screen-onboard-1')">Đăng ký miễn phí</a></p>
+            <p class="review-status">Bản thử không dùng tài khoản thật. Tiến độ được lưu trên trình duyệt này.</p>
+            <button class="btn-primary btn-block" onclick="showScreen('screen-home')">Vào bản thử</button>
           </div>
         </article>
 
@@ -980,7 +971,7 @@
                       <img src="assets/icons/study_listen.png" alt="Nghe" />
                     </div>
                     <strong>Nghe</strong>
-                    <span>Hội thoại sinh viên</span>
+                    <span class="review-status">Bản thử · Hội thoại sinh viên</span>
                     <div class="tile-arrow">›</div>
                   </div>
 
@@ -990,7 +981,7 @@
                       <img src="assets/icons/study_speak.png" alt="Nói" />
                     </div>
                     <strong>Nói</strong>
-                    <span>Luyện phát âm AI</span>
+                    <span class="review-status">Bản thử · Luyện phát âm AI</span>
                     <div class="tile-arrow">›</div>
                   </div>
 
@@ -1000,7 +991,7 @@
                       <img src="assets/icons/study_read.png" alt="Đọc" />
                     </div>
                     <strong>Đọc</strong>
-                    <span>Đọc hiểu · Chạm tra từ</span>
+                    <span class="review-status">Bản thử · Đọc hiểu · Chạm tra từ</span>
                     <div class="tile-arrow">›</div>
                   </div>
 
@@ -1010,7 +1001,7 @@
                       <img src="assets/icons/study_write.png" alt="Viết" />
                     </div>
                     <strong>Viết</strong>
-                    <span>Đặt câu chấm AI A1-C2</span>
+                    <span class="review-status">Bản thử · Đặt câu chấm AI A1-C2</span>
                     <div class="tile-arrow">›</div>
                   </div>
                 </div>
@@ -2661,7 +2652,10 @@
                 </button>
               </div>
             </header>
-            <div class="screen-scroll bv-hub-scroll" id="bv-hub-list"></div>
+            <div class="screen-scroll bv-hub-scroll">
+              <p class="review-game-note">Bloomville và Word Flip là bản chơi thử. Chợ, bạn bè và bang hội hiện dùng dữ liệu mô phỏng trong trình duyệt.</p>
+              <div class="bv-hub-scroll bv-hub-list" id="bv-hub-list"></div>
+            </div>
           </div>
         </article>
 
@@ -3266,7 +3260,7 @@
   <script src="js/data.js?v=1"></script>
   <script src="js/app.js?v=10"></script>
   <script src="bloomville/config.js?v=1"></script>
-  <script src="bloomville/js/hub.js?v=1"></script>
+  <script src="bloomville/js/hub.js?v=2"></script>
   <script src="bloomville/js/state.js?v=3"></script>
   <script src="bloomville/js/garden.js?v=6"></script>
   <script src="bloomville/js/daily.js?v=2"></script>
