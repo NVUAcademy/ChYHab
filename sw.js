@@ -3,7 +3,7 @@
    API, wallet, authentication, coach, personal data and arbitrary requests are never cached. */
 const SCOPE_URL = new URL(self.registration.scope);
 const CACHE_PREFIX = 'nvu-chyhab-public:' + encodeURIComponent(SCOPE_URL.href) + ':';
-const CACHE_NAME = CACHE_PREFIX + 'v3';
+const CACHE_NAME = CACHE_PREFIX + 'v4';
 const LEGACY_CACHE_NAME = 'chyhab-pwa-v1';
 const CORE_ASSETS = [
   "./",
@@ -337,9 +337,11 @@ function publicRequest(request) {
   if (request.headers.has('authorization') || request.headers.has('range') ||
       request.headers.has('cookie') || request.headers.has('x-api-key') ||
       request.headers.has('proxy-authorization')) return false;
-  if (['no-store','reload','no-cache'].includes(request.cache)) return false;
-  if (/\b(?:no-store|no-cache|private)\b/i.test(request.headers.get('cache-control') || '')) return false;
-  if (/\bno-cache\b/i.test(request.headers.get('pragma') || '')) return false;
+  // A normal browser reload carries cache=reload/no-cache. Exact public assets
+  // still go network-first anonymously; on network failure their scoped public copy may be used.
+  // Never intercept requests asking for no-store, private, or any credentials.
+  if (request.cache === 'no-store') return false;
+  if (/\b(?:no-store|private)\b/i.test(request.headers.get('cache-control') || '')) return false;
   return true;
 }
 function expectedMime(url, mime) {

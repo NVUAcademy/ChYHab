@@ -109,6 +109,14 @@ test('private/no-store/no-cache/Vary/Cookie/redirect/error/wrong MIME/opaque are
     f.setOverride(h=>h===href?res(h,fields):null);await f.request('/js/app.js?v=10');assert.ok(!f.map.get(f.current).has(href));
   }
 });
+test('ordinary offline reload of exact anonymous shell succeeds without caching private requests',async()=>{
+  const f=fixture();await f.lifecycle('install');await f.lifecycle('activate');f.setOffline();
+  const r=await f.request('./index.html',{cache:'reload',headers:{'Cache-Control':'no-cache','Pragma':'no-cache'}});
+  assert.equal(r.status,200);
+  assert.equal(f.request('./index.html',{cache:'no-store'}),undefined);
+  assert.equal(f.request('./index.html',{cache:'reload',headers:{Authorization:'Bearer synthetic'}}),undefined);
+  assert.equal(f.request('/api/wallet',{cache:'reload'}),undefined);
+});
 test('optional explicit public static asset can cache after first online visit',async()=>{
   const f=fixture();const p='/assets/3d_icons/arrow_left_3d.png';assert.equal((await f.request(p)).status,200);f.setOffline();assert.equal((await f.request(p)).status,200);
 });
