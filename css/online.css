@@ -1,0 +1,14 @@
+* {box-sizing:border-box}
+body {margin:0;background:#1c155d;color:white;font:700 16px/1.4 "Segoe UI",sans-serif}
+main {margin:auto;max-width:450px;min-height:100dvh;text-align:center;padding:12dvh 6% 3rem;background:url(../assets/world.webp) left center/200% 100%}
+main .pilot {margin:auto;width:46%;aspect-ratio:1;background:url(../assets/cast.webp) left center/300% 300%}
+main h1 {font-size:clamp(30px,10vw,44px);text-shadow:0 4px #983ddf;margin:0}
+main button {display:block;margin:1rem auto;width:95%;border:2px solid white;padding:14px;border-radius:32px;font:inherit;background:#fff1dd;color:#431b87;cursor:pointer}
+#enter {background:linear-gradient(#ac40eb,#5919bd);color:white;font-size:22px;box-shadow:0 0 18px #dd83ff}
+#info {background:#211459d9;padding:12px;border-radius:16px;font-size:14px}
+#arcade .invite {margin:10px auto;font-size:14px;width:95%}
+#arcade .board input {max-width:100%}
+main #enter:disabled {box-shadow:none;background:#40306e;cursor:default}
+#arcade .copy {background:#531f9c;color:white}
+#arcade .invite {text-overflow:ellipsis}
+@media(min-width:500px){main{padding-inline:24px}}

@@ -1,0 +1,10 @@
+# NVUCoach browser MVP
+No dependency, no API key. Add js/nvu-coach.js as a script and use window.NVUCoach.
+
+## Explain
+`createExplain({prompt,answer,hints,correctionReason,aliases})` returns `getState()`, `hint()`, `attempt(text)`, `retry()`. State fields: prompt, attempted, correct, attempts, hint, remainingHints, reason, answer, canRetry, canAttempt. Submit nonempty bounded text only. Answer/reason hidden in returned state before each attempt; leaking literal hints are suppressed. Learner answer not retained or logged; configured answer lives client-side, so this is guidance not exam-security. Add human-reviewed hints and precise correctionReason to each exercise. Do not render unescaped HTML.
+
+## Speak and retry
+`createSpeech({lang:'en-US',onTranscript(result),onState(state)})` returns `startFromClick(event,{consent:true})`, `stop()`, `cancel()`, `manual(text)`, `dispose()`, `getState()`. Show `NVUCoach.PRIVACY_NOTICE` before opt-in. Have a clearly labeled microphone button and explicit opt-in control, never auto-start or synthesize an event. Pass the original trusted click event directly. Native browser SpeechRecognition optional, prefers processLocally when exposed; the browser may use its own remote recognition service. This app has no audio upload code and does not record/persist audio or transcripts. Unsupported, denial, no mic, timeout, error or missing final transcript returns manual fallback, no automatic retry. `onTranscript` receives bounded text and source ('manual'|'speech-transcript'); user reviews/corrects text before submitting to Explain. Both state/result pronunciationScore always null. Do not treat transcript mismatch as pronunciation quality, condition, disability or health inference. UI should use temporary input value only, no transcript logs, telemetry/cloud persistence. Call dispose when navigating away; no hot mic.
+
+Tests: node --test tests/nvu-coach.test.cjs (mock browser constructors, no physical microphone or browser permission tested).

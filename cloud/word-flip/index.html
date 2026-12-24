@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Word Flip · ChYHab</title>
+  <link rel="icon" href="sprout.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="game-font.css">
+  <link rel="stylesheet" href="practice.css">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="word-flip.css">
+</head>
+<body>
+  <dialog id="word-flip" aria-label="Word Flip" lang="en"></dialog>
+  <main id="modal-match-game" hidden>
+    <header><span>ChYHab 🌱</span><small>Luyện từ vựng</small></header>
+    <button id="modes">← Choose Mode</button>
+    <h1>🧩 Word Flip</h1>
+    <p id="practice-set"></p>
+    <p>Chọn một thẻ tiếng Anh và thẻ nghĩa tiếng Việt tương ứng.</p>
+    <div id="match-game-status" role="status"></div>
+    <div id="match-game-grid" class="match-game-grid"></div>
+    <button id="another">↻ Chơi bộ từ mới</button>
+    <footer>Bản chơi thử · Không tính xu hay lưu tiến độ</footer>
+  </main>
+  <dialog id="practice" aria-labelledby="practice-title">
+    <header><h2 id="practice-title"></h2><button aria-label="Đóng">✕</button></header>
+    <section></section>
+  </dialog>
+  <script src="words.js"></script>
+  <script src="game-pool.js"></script>
+  <script src="practice.js"></script>
+  <script src="word-flip.js"></script>
+  <script src="game-rewards.js"></script>
+  <script src="flip-rules.js"></script>
+  <script src="flip-online.js"></script>
+  <script src="word-flip-game.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "chyhab-meteor",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "upload_source_maps": false,
+  "observability": { "enabled": false },
+  "build": {
+    "command": "node build.cjs",
+    "watch_dir": [
+      "worker.mjs", "room.mjs", "api.mjs", "build.cjs",
+      "../match.cjs", "../duel.cjs", "../online.cjs", "../online.html",
+      "../js/game-pool.js", "../js/online.js", "../js/practice.js", "../js/arcade.js",
+      "../js/data.js", "../css/online.css", "../css/practice.css", "../css/arcade.css",
+      "../assets/cast.webp", "../assets/world.webp", "../assets/meteor-expressions.webp",
+      "../css/meteor.css", "../css/game-font.css", "../js/game-rewards.js",
+      "../assets/nunito-latin-wght-normal.woff2", "../assets/nunito-vietnamese-wght-normal.woff2"
+    ]
+  },
+  "assets": {
+    "directory": "./.site",
+    "not_found_handling": "none"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "MatchRoom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MatchRoom"] }],
+  "ratelimits": [
+    { "name": "ROOM_LIMIT", "namespace_id": "26122101", "simple": { "limit": 30, "period": 60 } },
+    { "name": "PLAY_LIMIT", "namespace_id": "26122102", "simple": { "limit": 300, "period": 60 } }
+  ]
+}

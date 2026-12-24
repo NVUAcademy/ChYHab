@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChYHab · Meteor Blast 1v1</title>
+  <link rel="stylesheet" href="css/game-font.css">
+  <link rel="stylesheet" href="css/practice.css">
+  <link rel="stylesheet" href="css/arcade.css">
+  <link rel="stylesheet" href="css/online.css">
+  <link rel="stylesheet" href="css/meteor.css">
+</head>
+<body>
+  <main>
+    <div class="pilot"></div>
+    <h1>Meteor Blast</h1>
+    <p>ChYHab · Online 1v1</p>
+    <button id="practice-set"></button>
+    <button id="enter">Play 1v1</button>
+    <p id="info">Play with words you both know. The game server checks your answers. Your opponent sees your score.</p>
+  </main>
+  <dialog id="practice" lang="vi" aria-labelledby="practice-title">
+    <header><h2 id="practice-title"></h2><button aria-label="Đóng">✕</button></header>
+    <section></section>
+  </dialog>
+  <dialog id="arcade" aria-label="Meteor Blast"></dialog>
+  <script src="js/words.js"></script>
+  <script src="js/game-pool.js"></script>
+  <script src="js/game-rewards.js"></script>
+  <script src="js/arcade.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/online.js"></script>
+</body></html>

@@ -3,16 +3,20 @@
 Crop and process all 3D icons from both uploaded sheets
 """
 import os
+from pathlib import Path
+import sys
 from PIL import Image
 import numpy as np
 
-out_dir = r'd:\duan\chyhab-app\assets\3d_icons'
+out_dir = str(Path(__file__).resolve().parent / 'assets' / '3d_icons')
 os.makedirs(out_dir, exist_ok=True)
 
 # ---------------------------------------------
 # 1. PROCESS SHEET 1 (Transparent PNG)
 # ---------------------------------------------
-p1 = r'C:/Users/KengStore/.gemini/antigravity/brain/02fc3284-31b9-4233-8afe-b5b48a23ded5/.user_uploaded/media_1794903634837_dd391e9d.png'
+if len(sys.argv) != 2:
+    raise SystemExit('Usage: python crop_sheet1.py <authorized-source-image>')
+p1 = sys.argv[1]
 im1 = Image.open(p1)
 arr1 = np.array(im1)
 alpha1 = arr1[:,:,3] > 10

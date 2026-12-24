@@ -1,0 +1,7 @@
+.wrangler/
+.site/
+.generated/
+.dev.vars*
+.env*
+*.secrets.json
+node_modules/

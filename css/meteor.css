@@ -1,0 +1,250 @@
+/* Meteor-specific art and controls. The shared dialog also hosts ChyBuddy. */
+#arcade.space {
+  --lilac:linear-gradient(180deg,#f9e6ff,#d8b2ff);
+  --glass:linear-gradient(#fff8ec,#ffe6dc);
+  --rim:inset 0 2px 2px white,0 2px 2px #aa4a7e55;
+  --shine:inset 0 3px 9px #fff9fc,0 0 12px #ff97ff,0 3px 6px #6424a0;
+  color:#431d91;
+}
+#arcade.space .stage {overflow:hidden}
+#arcade.space .brand,#arcade .hud .back {
+  color:#e55405; text-shadow:0 1px #ffce84; font-weight:1000;
+  border-radius:50px; background:#fffbf5; box-shadow:0 3px 3px #3b105552;
+  font-size:4.1cqw; letter-spacing:-.17cqw; padding:1.2cqw 2cqw; line-height:1.2;
+}
+#arcade.space .brand {top:3.1%}
+#arcade.space .stage>.back {font-size:32px; color:#6928c3; background:var(--glass); border-radius:42%; padding:0}
+#arcade .astronaut {
+  display:block; width:100%; aspect-ratio:1; position:relative;
+  background:url("../assets/meteor-expressions.webp") 0 0/200% 200% no-repeat;
+  mask-image:radial-gradient(#000 60%,transparent 75%);
+}
+#arcade .victor {background-position:100% 0}
+#arcade .tears {background-position:0 100%}
+#arcade.meteor-menu h1 {
+  margin:12cqh auto .6cqw; font-size:12.4cqw; letter-spacing:-.65cqw;
+  text-shadow:0 1.1cqw #b65dfa,0 1.8cqw #6920b9,0 2.4cqw 6px #29094d;
+}
+#arcade.meteor-menu .banner {font-weight:1000; padding:1.4cqw 6cqw; color:#5c28c0; box-shadow:var(--rim)}
+#arcade.meteor-menu .pilot {position:relative; z-index:2; width:51%; margin:1.2cqh auto -10.3cqw; pointer-events:none}
+#arcade.meteor-menu .modes button {
+  padding:1.6cqw; height:64cqw; background:linear-gradient(165deg,#201772,#401687 50%,#dfa4ff 75%,#f6d6ff);
+  border-radius:11cqw; box-shadow:var(--shine);
+}
+#arcade.meteor-menu .modes button+button {background:linear-gradient(110deg,#4f1eaf 39%,#df39ba 40%,#ffbbd7 77%)}
+#arcade .modes button span {height:63%; display:flex; align-items:center; position:relative}
+#arcade .modes span .s3 {width:84%; margin:6cqw auto 0 0}
+#arcade .modes button+button .s3,#arcade .modes button+button .s4 {width:49%; margin:9cqw auto 0}
+#arcade .modes .s2 {position:absolute; width:36%; right:1%; top:-5%}
+#arcade .modes button+button .s2 {width:24%; right:0; top:-2%}
+#arcade .modes button+button .s2:last-child {right:auto; left:5%; top:4%}
+#arcade .modes i:not(.sprite) {
+  position:absolute; top:34%; left:49%; translate:-50% -50%; z-index:1; color:#fff89b;
+  font-size:6cqw; font-weight:1000; -webkit-text-stroke:1cqw #d43605; paint-order:stroke fill;
+  text-shadow:0 0 10px #ffeb44; rotate:-7deg;
+}
+#arcade.meteor-menu .modes b {box-shadow:var(--rim); color:#5722b1; font-size:6cqw; padding:2cqw 0; font-weight:1000}
+#arcade.meteor-menu .modes b::before,#arcade .badge::before {content:"♟︎"; font-size:1.07em; margin-right:1.5cqw; color:#8b34d7}
+#arcade.meteor-menu .modes button+button b::before {content:"♟︎♟︎"; letter-spacing:-.27em; margin-right:.45em}
+#arcade.launching .pilot {width:57%; margin:2cqh auto -11.5cqw}
+#arcade.launching .launch {
+  font-size:13.5cqw; min-height:28cqw; font-weight:1000; letter-spacing:-.65cqw;
+  text-shadow:0 1cqw #6721a4,0 0 8px #3f0f7c; padding:3.5cqw 4cqw; box-shadow:var(--shine);
+}
+#arcade.launching .launch i {color:#ffdb39; font-size:11cqw; margin-right:3cqw; font-style:normal; text-shadow:0 3px #cb7511,0 4px 8px #471387}
+#arcade .short-deck {display:table; margin:3cqw auto; font-size:14px; border-radius:22px; background:#271477; padding:6px 12px; color:white}
+#arcade.space .ship {width:43%; left:28.5%; bottom:10%; pointer-events:none}
+
+/* Keep answer controls stationary through the hit and miss animations. */
+#arcade.space .hud {margin-top:1.5cqh; gap:2px}
+#arcade .hud>* {font-size:4cqw; font-weight:950; padding:1.3cqw 2.5cqw; box-shadow:var(--rim)}
+#arcade .hud .back {height:44px; background:linear-gradient(transparent 14%,#fff6ec 15% 85%,transparent 86%); box-shadow:none}
+#arcade .hud .life {white-space:nowrap; color:#d5285c; font-family:"Segoe UI Emoji",sans-serif}
+#arcade.playing .target {margin-top:3cqh; width:94%}
+#arcade.playing .waiting+.target {margin-top:2cqh}
+#arcade.playing .rock {position:relative}
+#arcade.playing .rock>.sprite {width:28%; margin-bottom:-6cqw; transform:rotate(-13deg)}
+#arcade.playing .prompt {width:fit-content; max-width:96%; min-width:55%; font-weight:1000; padding:4cqw 6cqw; line-height:1.2; z-index:1}
+#arcade.playing .prompt small {font-size:max(14px,4.3cqw); display:block; margin-bottom:3px}
+#arcade.playing .choices {padding:5.8cqw 2.4cqw 3cqw; gap:2.2cqw}
+#arcade.playing .choices button {
+  text-align:left; padding:5px 6px; font-weight:900; line-height:1.15; min-height:44px;
+  font-size:max(14px,4.15cqw); border:1px solid white; box-shadow:var(--rim);
+}
+#arcade.playing .choices b {display:inline-block; text-align:center; color:#753196; padding:2px 5px; margin-right:4px}
+#arcade.playing .choices button.right {border-color:#aff63e; box-shadow:0 0 7px #aff81d, inset 0 1px white}
+#arcade.playing .choices button.right::after {content:"✓"; float:right; border-radius:100%; padding:0 3px; color:white; background:#418a0d}
+#arcade.playing .notice {position:relative; color:#fff8f3; font-size:max(13px,3.7cqw); padding:2cqw; margin:4cqw auto 0; text-wrap:balance}
+#arcade.playing .notice button {margin:2cqw auto 0; width:auto; min-width:44%; padding-inline:5cqw; font-size:max(15px,4.1cqw)}
+#arcade.playing .spell {margin-top:6cqw}
+#arcade.space .spell button {padding-inline:5cqw; font:900 max(16px,4.8cqw)/1.2 Nunito,system-ui,sans-serif; box-shadow:var(--rim)}
+#arcade.space .spell {align-items:stretch; font-size:16px}
+#arcade.playing .waiting {background:var(--glass); box-shadow:var(--rim); margin-top:5cqh; font-weight:900}
+#arcade.playing .waiting .sprite {width:13cqw; margin:-8cqw auto -2cqw}
+#arcade.playing.blast .target::before {content:none}
+#arcade.blast .rock>.sprite {
+  background-image:url("../assets/meteor-expressions.webp"); background-size:200% 200%; background-position:100% 100%;
+  animation:meteor-burst .55s cubic-bezier(.1,.85,.3,1) both;
+}
+#arcade.blast .ship::before {
+  content:""; position:absolute; bottom:85%; left:50%; width:3px; height:40cqh; transform-origin:bottom;
+  background:white; box-shadow:0 0 7px 4px #ffbc39,0 0 13px 5px #ff9c48; animation:meteor-beam .8s ease-out both;
+}
+#arcade.blast .rock::before {content:"✦"; position:absolute; color:#ffe93d; left:16%; top:4%; font-size:8cqw; text-shadow:49cqw 3cqw #ffd156,8cqw 4cqw #fff5bf}
+#arcade.playing.impact .target {animation:none}
+#arcade.impact .rock {z-index:2; animation:meteor-hit 1.22s ease-in both; pointer-events:none}
+#arcade.impact .rock::after {
+  content:""; position:absolute; inset:82% 0 -16%; z-index:-1;
+  background:radial-gradient(ellipse,#fffac5 8%,#ffb635 22%,#ff640d6b 48%,transparent 70%);
+  animation:meteor-flash 1.22s both;
+}
+#arcade.playing.impact .ship {animation:shake .2s .37s 3}
+#arcade.playing.impact .notice {animation:meteor-answer 1.05s ease-out}
+@keyframes meteor-burst {from{opacity:0; transform:scale(.25)} to{transform:scale(1.6) translateY(-9%); filter:drop-shadow(0 0 7px #ffd84b)}}
+@keyframes meteor-beam {from{transform:scaleY(.06)} 50%{opacity:1} to{opacity:0}}
+@keyframes meteor-hit {36%,65%{transform:translateY(var(--drop)) rotate(4deg) scale(.92); filter:drop-shadow(0 0 12px orange)} 95%,100%{transform:none}}
+@keyframes meteor-flash {0%,26%,95%,100%{opacity:0} 40%,63%{opacity:1}}
+@keyframes meteor-answer {0%,68%{opacity:0} to{opacity:1}}
+
+/* End screens use one score calculation and a wallet-free coin preview. */
+#arcade.summary .champ {width:min(47%,24cqh); margin:4.7cqh auto max(-10cqw,-5.6cqh)}
+#arcade.summary .champ .victor {margin-bottom:2.5cqw}
+#arcade.summary h1 {
+  font-size:min(10.1cqw,5.7cqh); font-weight:1000; line-height:1.05; width:78%; padding:2.6cqw 1cqw;
+  border:2px solid #f9d7ff; box-shadow:0 3px #7625dd,0 3px 9px #3916757d,inset 0 3px 5px #ffdaf8;
+  background:linear-gradient(165deg,#edc8ff,#a24bed); text-shadow:0 .9cqw #6321c5,0 3px 5px #440878;
+  -webkit-text-stroke:1.65cqw #6f24bd; z-index:1;
+}
+#arcade.summary h1::before,#arcade.summary h1::after {
+  content:"★"; position:absolute; top:27%; color:#ffe24a; font-size:7cqw; -webkit-text-stroke:.6cqw #ffba44;
+  text-shadow:0 2px #f98516; left:1.7%; transform:rotate(-12deg);
+}
+#arcade.summary h1::after {left:auto; right:1.7%; transform:rotate(12deg)}
+#arcade.summary .board {padding:6cqw 3cqw 2.8cqw; width:93%; margin-bottom:2.3cqw}
+#arcade.summary .badge {display:inline-block; font-weight:950; font-size:4.5cqw; padding:1cqw 5cqw; background:var(--lilac); border-radius:24px; box-shadow:var(--rim)}
+#arcade.summary .prize {font-size:min(17cqw,9cqh); line-height:1.1; margin-top:1.6cqw; filter:drop-shadow(0 3px 4px #ffb32a63); font-family:"Segoe UI Emoji",sans-serif}
+#arcade.summary .points {width:76%; font-size:4.4cqw; font-weight:950; line-height:1.04; background:var(--glass); box-shadow:var(--rim)}
+#arcade.summary .points strong {font-weight:1000; letter-spacing:-.4cqw}
+#arcade.summary .stats {display:flex; align-items:center; background:var(--glass); padding:2cqw 0; font-size:4.2cqw}
+#arcade .stats span {flex:1}
+#arcade .stats span+span {border-left:1px solid #e1b3c5}
+#arcade.summary .reward {position:relative; background:var(--glass); margin:6cqw auto 2cqw; width:92%; padding:6cqw 0 2cqw; box-shadow:var(--rim); border-radius:6cqw}
+#arcade.summary .reward b {
+  position:absolute; left:50%; top:0; transform:translate(-50%,-50%); background:linear-gradient(#bf6af9,#8434d3);
+  border-radius:22px; padding:1cqw 5cqw; font-size:4.2cqw; text-shadow:0 1px #5a2388; box-shadow:var(--rim); white-space:nowrap;
+}
+#arcade.summary .reward strong {display:block; line-height:1.2; font-weight:1000; font-size:6.7cqw; color:#5c1fbd}
+#arcade.summary .reward strong::before {content:"✪"; display:inline-block; margin-right:2cqw; color:#ffb012; text-shadow:0 .5cqw #f28106; font-size:1.16em}
+#arcade.summary small {display:block; font-size:max(12px,3.35cqw)}
+#arcade.summary details {margin-top:1cqw; text-align:left; padding-inline:4cqw; line-height:1.6; color:#42146c}
+#arcade.summary summary {text-align:center; font-size:max(14px,4cqw); line-height:44px; min-height:44px; font-weight:900}
+#arcade.summary .home,#arcade.summary .again,#arcade.summary .rematch {margin:1cqw; min-height:46px; min-width:16%; padding:2.3cqw 5cqw; font-size:5cqw; font-weight:950; vertical-align:middle}
+#arcade.summary .home {font-size:8cqw; line-height:1; color:#6325b5}
+#arcade.multiplayer .board {padding-top:5cqw; margin-top:8cqw}
+#arcade.multiplayer h1 {width:69%; background:linear-gradient(#fff7fe,#ebd9ff); color:#b050ed; -webkit-text-stroke:1.6cqw white; text-shadow:0 .8cqw #701cac}
+#arcade.multiplayer .versus {display:flex; margin:0 auto; gap:1cqw; justify-content:space-around}
+#arcade.multiplayer .versus>div {position:relative; display:grid; justify-items:center}
+#arcade.multiplayer .versus b {font-size:4cqw; background:linear-gradient(#9c50ea,#6435bf); color:white; padding:1cqw 3cqw; border-radius:40px; margin-top:-4.5cqw}
+#arcade.multiplayer .versus strong {background:var(--lilac); width:90%; margin-top:2cqw; border-radius:50px; padding:1cqw; font-size:6.8cqw; font-weight:1000; box-shadow:var(--rim)}
+#arcade .versus span,#arcade .versus .crown {color:#ffce0f; font-style:normal; font-size:7cqw; text-shadow:0 1px #ffa000,0 2px 4px #ac41166e}
+#arcade .versus .crown {position:absolute; top:-7cqw; left:7%; font-size:11cqw; transform:rotate(-22deg)}
+#arcade .versus div:last-child .crown {left:auto; right:7%; transform:rotate(22deg)}
+#arcade .versus em {font-weight:1000; background:#9a42ec; font-size:5cqw; color:white; box-shadow:var(--shine); padding:2.3cqw; border-radius:50%}
+#arcade .versus .sprite {width:75%}
+#arcade.multiplayer :is(.again,.rematch) {font-size:max(14px,4cqw); padding:2.1cqw 3cqw}
+#arcade.multiplayer .rematch {background:linear-gradient(#f9b9ff,#a45bfa 44%,#8322ce); color:white; box-shadow:var(--shine)}
+@media (max-height:700px), (min-aspect-ratio:3/5) {
+  #arcade.space .stage>.back {top:1%}
+  #arcade.meteor-menu h1 {margin-top:10cqh}
+  #arcade.meteor-menu .pilot {margin-top:0}
+  #arcade.launching .ship {bottom:5%; width:35%; left:32.5%}
+  #arcade.playing .ship {bottom:5%; width:35%; left:32.5%}
+  #arcade.playing .hud {margin-top:0}
+  #arcade.playing .target {margin-top:1cqh}
+  #arcade.playing .rock>.sprite {width:23%; margin-bottom:-4cqw}
+  #arcade.playing .waiting {margin-top:3cqh}
+  #arcade.playing .waiting .sprite {width:9cqw; margin:-5cqw auto -1cqw}
+  #arcade.playing .prompt {padding:3cqw 5cqw; font-size:5.6cqw}
+  #arcade.playing .notice {margin-top:2.4cqw}
+  #arcade.summary .champ {width:min(40%,22cqh); margin:1.7cqh auto max(-8cqw,-5cqh)}
+  #arcade.summary .champ .victor {margin-bottom:1.4cqw}
+  #arcade.summary h1 {padding:2cqw 1cqw}
+  #arcade.summary .board {padding:5.5cqw 2.3cqw 1.6cqw; margin-bottom:1.6cqw}
+  #arcade.summary .prize {font-size:min(14cqw,7cqh); margin-top:1cqw}
+  #arcade.summary .points {margin:1cqw auto; padding:1.3cqw}
+  #arcade.summary .points strong {font-size:9cqw}
+  #arcade.summary .stats {margin:1cqw auto; padding:1.4cqw 0}
+  #arcade.summary .reward {padding:4.5cqw 0 1cqw}
+  #arcade.summary .reward strong {font-size:5.7cqw}
+  #arcade.multiplayer .versus .sprite {width:64%}
+}
+@media(prefers-reduced-motion:reduce) {
+  #arcade.space .rock,#arcade.space .rock::after,#arcade.space .notice,#arcade.space .ship::before {animation:none}
+  #arcade.space .ship::before {display:none}
+}
+
+/* ===== Typing mode: meteors fall with a clue, type the word to blast them ===== */
+#arcade.typing .stage {padding:0; min-height:100%; overflow:hidden}
+#arcade.typing .tg {position:absolute; left:0; right:0; top:0; height:100%; display:flex; flex-direction:column; overflow:hidden; transform-origin:top}
+#arcade.typing .tg-hud {display:flex; align-items:center; gap:2cqw; padding:2cqw 3cqw; font-size:4cqw; font-weight:950; z-index:3}
+#arcade.typing .tg-hud>* {background:#fff0dd; border-radius:40px; padding:1.2cqw 2.6cqw; box-shadow:var(--rim); white-space:nowrap; color:#5c28c0}
+#arcade.typing .tg-hud .hearts {margin-right:auto; color:#d5285c; font-family:"Segoe UI Emoji",sans-serif; letter-spacing:-.3cqw}
+#arcade.typing .tg-hud .combo:empty {display:none}
+#arcade.typing .tg-hud .combo {color:#e0570b}
+#arcade.typing .field {position:relative; flex:1; overflow:hidden; touch-action:manipulation}
+#arcade.typing .field .ship {position:absolute; z-index:2; bottom:0; left:50%; width:min(34cqw,150px); translate:-50% 0; pointer-events:none}
+#arcade.typing .m {position:absolute; top:0; width:46cqw; margin-left:-23cqw; text-align:center; will-change:transform; z-index:1}
+#arcade.typing .m>.sprite {width:15cqw; margin:0 auto -3cqw; rotate:-14deg; position:relative; z-index:2; filter:drop-shadow(0 0 8px #ffb04a)}
+#arcade.typing .tag {position:relative; background:var(--glass); border:3px solid #fff9f7; border-radius:6cqw; padding:2.6cqw 3cqw 2cqw; box-shadow:0 0 12px #ee9bff,0 3px 4px #9c519b; transition:box-shadow .15s}
+#arcade.typing .mask {font-weight:1000; font-size:5.4cqw; letter-spacing:.7cqw; line-height:1.1; color:#4c2495; white-space:pre-wrap; overflow-wrap:normal}
+#arcade.typing .mask b {font-weight:1000}
+#arcade.typing .mask .u {color:#bda4de}
+#arcade.typing .mask .h {color:#7b55b8}
+#arcade.typing .mask .t {color:#16a34a; text-shadow:0 0 6px #b6ffcf}
+#arcade.typing .mask s {text-decoration:none; display:inline-block; width:2cqw}
+#arcade.typing .tag small {display:block; margin-top:.6cqw; font-size:3.8cqw; font-weight:900; color:#8a4fc4}
+#arcade.typing .m.locked .tag {border-color:#7ef0ff; box-shadow:0 0 18px 4px #26e3ff,0 3px 4px #3a1b80}
+#arcade.typing .m.boom>.sprite {background-image:url("../assets/meteor-expressions.webp"); background-size:200% 200%; background-position:100% 100%; animation:meteor-burst .55s cubic-bezier(.1,.85,.3,1) both}
+#arcade.typing .m.boom .tag {opacity:0; transition:opacity .15s}
+#arcade.typing .beam {position:absolute; z-index:1; width:7px; margin-left:-3.5px; transform-origin:bottom center; opacity:0; pointer-events:none;
+  background:linear-gradient(#fff,#6ff6ff); border-radius:4px; box-shadow:0 0 8px 3px #43e4ff,0 0 16px 5px #7aa8ff}
+#arcade.typing .beam.go {animation:tg-beam .3s ease-out}
+@keyframes tg-beam {0% {opacity:1} 100% {opacity:0}}
+#arcade.typing .pop {position:absolute; z-index:4; translate:-50% 0; font-weight:1000; font-size:5.2cqw; color:#fff7b0; text-shadow:0 2px 4px #5a1d9b,0 0 8px #ffbf3a; animation:tg-pop 1.3s ease-out both; pointer-events:none; white-space:nowrap}
+#arcade.typing .pop.miss {background:#271477; color:#fff; font-size:4cqw; border-radius:20px; padding:1.2cqw 3cqw; text-shadow:none}
+@keyframes tg-pop {from {opacity:0; transform:translateY(8px)} 15% {opacity:1} to {opacity:0; transform:translateY(-34px)}}
+#arcade.typing .banner {position:absolute; z-index:5; left:0; right:0; top:34%; font-size:13cqw; font-weight:1000; color:#fff; letter-spacing:-.4cqw; opacity:0; pointer-events:none;
+  -webkit-text-stroke:1.5cqw #7a2fd1; paint-order:stroke fill; text-shadow:0 1.2cqw #4d168e,0 0 20px #d18bff}
+#arcade.typing .banner.show {animation:tg-banner 1.4s ease-out both}
+@keyframes tg-banner {0% {opacity:0; transform:scale(.6)} 20%,70% {opacity:1; transform:scale(1)} 100% {opacity:0; transform:scale(1.15)}}
+#arcade.typing .ice {position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; transition:opacity .25s;
+  background:radial-gradient(ellipse at 50% 55%,transparent 35%,#8be7ff66 100%); box-shadow:inset 0 0 40px #8be7ff}
+#arcade.typing .field.frozen .ice {opacity:1}
+#arcade.typing .field.frozen .m {filter:saturate(.7) brightness(1.15) hue-rotate(-20deg)}
+#arcade.typing .field.hit {animation:shake .2s 2}
+/* Occasional multiple-choice meteor: answers sit just above the typing bar. */
+#arcade.typing .m.ask {width:64cqw; margin-left:-32cqw}
+#arcade.typing .m.ask .mask {letter-spacing:0}
+#arcade.typing .quiz {display:grid; grid-template-columns:1fr 1fr; gap:2cqw; padding:2cqw 3cqw; background:#1a1352f0; z-index:5}
+#arcade.typing .quiz[hidden] {display:none}
+#arcade.typing .quiz button {min-height:46px; padding:5px 10px; text-align:left; font-size:max(14px,4cqw); font-weight:900; line-height:1.15; color:#4c2495; background:var(--glass); border:2px solid #fff; border-radius:16px; opacity:1; overflow-wrap:anywhere}
+#arcade.typing .quiz button b {display:inline-block; margin-right:6px; padding:1px 7px; border-radius:20px; background:#efd6ff; color:#753196}
+#arcade.typing .quiz button.right {background:#d9ffc2; border-color:#5fbf1f}
+#arcade.typing .quiz button.wrong {background:#ffd3dc; border-color:#ff5c7a}
+#arcade.typing .bar .say:disabled {opacity:.4}
+#arcade.typing .bar {display:flex; align-items:center; gap:2cqw; padding:2cqw 3cqw max(2cqw,env(safe-area-inset-bottom)); background:#1a1352f0; border-top:2px solid #6a45d6; z-index:5}
+#arcade.typing .bar input {flex:1; background:#fff; color:#3b1a7a; font-size:16px; font-weight:900; padding:6px 14px; box-shadow:inset 0 2px 5px #b9a1e6; text-transform:lowercase}
+#arcade.typing .bar input.bad {outline:3px solid #ff5c7a; background:#fff0f3}
+#arcade.typing .bar button {width:46px; min-width:46px; padding:0; font-size:20px; border-radius:50%}
+#arcade.typing .bar .quit {background:#3b2f86; color:#fff; box-shadow:none}
+#arcade.typing .bar .freeze {position:relative; background:#12557a; color:#8ff0ff; box-shadow:0 0 0 2px #38c8ff}
+#arcade.typing .bar .freeze:disabled {opacity:.4}
+#arcade.typing .bar .freeze i {position:absolute; right:-4px; top:-4px; min-width:18px; height:18px; border-radius:9px; background:#ff5a8a; color:#fff; font:900 12px/18px Nunito,sans-serif; font-style:normal; padding:0 3px}
+#arcade.typing .bar .say {background:#6b4a06; box-shadow:0 0 0 2px #f4b72c; color:#ffd36a}
+
+/* Phones: fill the whole screen, and shrink the ship when the on-screen keyboard leaves a short field. */
+@media (max-width:520px) {
+  #arcade.typing {--w:100vw; width:100vw; max-width:100vw; height:100dvh; max-height:100dvh}
+  #arcade.typing .tg-hud {padding-top:max(2cqw,env(safe-area-inset-top))}
+}
+#arcade.typing .field .ship {width:min(34cqw,150px,calc(var(--fh,600px) * .26))}

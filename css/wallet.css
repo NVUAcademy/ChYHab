@@ -1,0 +1,97 @@
+/* Kept independent of the full app and the three game stages. */
+.wallet-entry { display: block; width: 100%; margin: 12px 0; }
+.screen-header .cw-open { flex-shrink: 0; font-size: 13px; white-space: nowrap; }
+.shop-tabs .shop-tab[hidden] { display: none; }
+@media (max-width: 380px) {
+  #screen-games .screen-header h2 { font-size: 15px; }
+  .screen-header .cw-open { padding-inline: 7px; }
+}
+#chy-wallet {
+  --cw-green: #116247;
+  --cw-ink: #143931;
+  color: var(--cw-ink);
+  background: #fffefa;
+  border-radius: 26px;
+  border: 1px solid #fff;
+  width: min(415px, 94vw);
+  max-width: none;
+  max-height: min(92dvh, 790px);
+  margin: auto;
+  padding: 0;
+  font: 600 15px/1.45 Nunito, system-ui, sans-serif;
+  text-align: left;
+  box-shadow: 0 26px 80px #052e2b3b;
+  overscroll-behavior: contain;
+  overflow: auto;
+}
+#chy-wallet::backdrop { background: #072b2d89; backdrop-filter: blur(3px); }
+#chy-wallet *, #chy-wallet { box-sizing: border-box; }
+#chy-wallet [hidden] { display: none; }
+#chy-wallet header {
+  background: inherit;
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e1eee8;
+  z-index: 2;
+}
+#chy-wallet h2 { flex: 1; margin: 0 0 0 4px; font-size: 19px; font-weight: 900; line-height: 1.15; outline: none; color: inherit; }
+#chy-wallet .cw-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px; }
+#chy-wallet b, #chy-wallet label { font-weight: 900; }
+#chy-wallet p { margin: 0; line-height: 1.5; font-size: inherit; color: #32534e; }
+#chy-wallet small, #chy-wallet .cw-small { display: block; font-size: 13px; color: #486359; }
+#chy-wallet button, .cw-open {
+  min-height: 44px;
+  border-radius: 16px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 900;
+  color: #0d6248;
+  background: #e3f6ed;
+  border: 1px solid #c0e9db;
+  padding: 9px 12px;
+  touch-action: manipulation;
+}
+#chy-wallet button:disabled { opacity: .6; cursor: default; }
+#chy-wallet[aria-busy] button { cursor: progress; }
+#chy-wallet button:hover:not(:disabled) { filter: brightness(.95); }
+#chy-wallet button:active:not(:disabled) { transform: translateY(1px); }
+#chy-wallet :is(button, input, summary):focus-visible, .cw-open:focus-visible { outline: 3px solid #e29409; outline-offset: 1px; }
+#chy-wallet header button { width: 44px; font: 800 22px/1 system-ui; border-radius: 50%; padding: 0; }
+#chy-wallet .cw-go { background: var(--cw-green); color: white; box-shadow: 0 3px #083f33; border-color: var(--cw-green); }
+#chy-wallet .cw-danger { color: #952b2b; background: #fff3eb; border-color: #ffccb6; }
+#chy-wallet .cw-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+#chy-wallet form { border-top: 1px solid #dbe8e0; padding-top: 16px; display: grid; gap: 10px; }
+#chy-wallet input { border-radius: 14px; border: 1px solid #afcfc2; padding: 12px 10px; width: 100%; min-width: 0; font-weight: 600; line-height: 1.35; font-family: inherit; font-size: 16px; background: white; color: #173834; }
+#chy-wallet input::placeholder { font-size: 14px; color: #5d6f67; }
+#chy-wallet output { background: #f3f8fa; padding: 10px; border-radius: 12px; display: block; font: 800 18px/1.45 monospace; word-break: break-word; text-align: center; letter-spacing: .05em; user-select: all; }
+#chy-wallet .cw-notice { color: #794100; font-weight: 800; background: #fff4d6; border-radius: 12px; padding: 10px 12px; }
+#chy-wallet .cw-notice:empty { display: none; }
+#chy-wallet .cw-lead, #chy-wallet .cw-product, #chy-wallet .cw-purse { display: flex; align-items: center; gap: 12px; }
+#chy-wallet .cw-purse { background: linear-gradient(100deg,#e2f8d8,#fff4c9); border-radius: 20px; padding: 12px; }
+#chy-wallet .cw-purse strong { font-size: 27px; font-weight: 1000; }
+#chy-wallet .cw-coin { color: #b75b05; }
+#chy-wallet .cw-lead b { font-size: 17px; }
+#chy-wallet img { width: 66px; height: 66px; object-fit: contain; }
+#chy-wallet .cw-product { padding-bottom: 12px; border-bottom: 1px solid #e0ece4; gap: 9px; }
+#chy-wallet .cw-product > div { flex: 1; }
+#chy-wallet .cw-product img, #chy-wallet .cw-product span { width: 45px; height: 45px; line-height: 45px; text-align: center; font-size: 28px; }
+#chy-wallet .cw-list { list-style: none; margin: 0; padding: 0; }
+#chy-wallet .cw-list li { display: flex; gap: 6px; align-items: center; padding: 10px 0; justify-content: space-between; font-size: 14px; }
+#chy-wallet .cw-list li+li { border-top: 1px solid #e3f3eb; }
+#chy-wallet .cw-list li div+div { text-align: right; white-space: nowrap; }
+#chy-wallet .cw-add { color: #08784f; }
+#chy-wallet .cw-debit { color: #aa3322; }
+#chy-wallet summary { font-weight: 900; cursor: pointer; padding: 10px 0; }
+#chy-wallet details p { font-size: 14px; margin-bottom: 8px; }
+@media(max-width:360px) {
+  #chy-wallet .cw-body { padding: 14px; gap: 12px; }
+  #chy-wallet img { width: 50px; height: 50px; }
+  #chy-wallet .cw-product img, #chy-wallet .cw-product span { width: 38px; font-size: 23px; flex: none; }
+  #chy-wallet .cw-purse small { font-size: 12px; }
+  #chy-wallet h2 { font-size: 17px; }
+  #chy-wallet button { padding-inline: 9px; }
+}

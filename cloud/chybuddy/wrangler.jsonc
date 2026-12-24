@@ -1,0 +1,8 @@
+{
+  "name": "chyhab-chybuddy",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": { "command": "node build.cjs" },
+  "assets": { "directory": "./.site", "not_found_handling": "none" }
+}

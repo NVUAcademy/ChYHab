@@ -1,0 +1,14 @@
+.tts_cache/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Account data stays outside published assets and version control.
+.local/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.secrets.json
+.env
+.env.*

@@ -1,0 +1,120 @@
+#arcade {
+  margin:auto; padding:0; border:none; max-width:100vw; max-height:100dvh;
+  --w:min(100vw,430px,calc(100dvh * .48)); width:var(--w); height:min(100dvh,calc(var(--w) * 2.17)); container-type:size;
+  color:#381875; font:800 16px/1.25 Nunito,"Segoe UI",sans-serif; text-align:center;
+  background:#242279 url(../assets/world.webp) left center/200% 100% no-repeat;
+  overflow-wrap:anywhere; overscroll-behavior:contain;
+}
+#arcade::backdrop {background:#151137ed}
+#arcade .stage {position:relative;min-height:100%;padding:3cqw;isolation:isolate}
+#arcade button,#arcade input {font:inherit;color:inherit;min-width:0;min-height:44px;border:none;border-radius:30px;padding:6px 12px;background:#fff3e7;box-shadow:inset 0 2px 4px white,0 3px 6px #84165033}
+#arcade button {cursor:pointer;touch-action:manipulation}
+#arcade button:active:not(:disabled){transform:scale(.97)}
+#arcade button:focus-visible {outline:3px solid #20ccff}
+#arcade button:disabled {cursor:default}
+#arcade .sprite {display:block;aspect-ratio:1;width:100%;background:url(../assets/cast.webp) 0 0/300% 300%;margin:auto}
+#arcade .s1 {background-position:50% 0}
+#arcade .s2 {background-position:100% 0}
+#arcade .s3 {background-position:0 50%}
+#arcade .s4 {background-position:50% 50%}
+#arcade .s5 {background-position:100% 50%}
+#arcade .s6 {background-position:0 100%}
+#arcade .s7 {background-position:50% 100%}
+#arcade .s8 {background-position:100% 100%}
+#arcade .stage>.back,#arcade .brand {position:absolute;top:2%;left:3%;z-index:2}
+#arcade .back {font-size:28px;width:44px;line-height:1}
+#arcade .brand {left:17%;color:#eb6209;background:#fff5e5;border-radius:40px;padding:6px 9px;font-size:5cqw;top:2.5%}
+#arcade h1 {position:relative;font-size:12cqw;letter-spacing:-.05em;color:#fff9ed;font-weight:1000;margin:12cqh auto 2cqw;paint-order:stroke fill;-webkit-text-stroke:1.6cqw #af61ed;text-shadow:0 1.6cqw #761fc4,0 2.3cqw 8px #35105e}
+#arcade .banner,#arcade .modes b {display:inline-block;background:linear-gradient(#fff3dd,#ffdabe);border-radius:32px;padding:2cqw 5cqw;font-size:5cqw;box-shadow:0 3px 4px #8b315733}
+#arcade .pilot {width:40%;margin:3cqh auto -8cqw}
+#arcade .modes {display:flex;position:relative;gap:4px}
+#arcade .modes button,#arcade .launch,#arcade .again,#arcade .orange {
+  background:linear-gradient(#ec9dff,#8e34fa 55%,#7023da);border:3px solid white;
+  box-shadow:inset 0 2px 10px white,0 0 17px #fa94ff,0 4px 8px #4f1f99;color:white
+}
+#arcade .modes button {width:50%;height:65cqw;padding:2cqw;background:linear-gradient(135deg,#171a76,#6626e2 60%,#ffc1ff);border-radius:12cqw}
+#arcade .modes button+button {background:linear-gradient(120deg,#5526b5 40%,#da38b7 41%,#ffb8cc)}
+#arcade .modes b {color:#421480;width:95%;font-size:6cqw}
+#arcade .modes small {display:block;background:#491a90;border-radius:16px;margin:4px auto}
+#arcade .launch {position:relative;width:82%;font-size:13cqw;border-radius:80px;padding:4cqw}
+#arcade .ship {position:absolute;width:38%;bottom:10%;left:31%;z-index:-1}
+#arcade .hud {display:flex;justify-content:space-between;align-items:center;margin-top:2cqh;font-size:4cqw}
+#arcade .hud>* {background:#fff0dd;border-radius:40px;padding:7px}
+#arcade .hud .back {font-size:4cqw;color:#c74f00;width:auto}
+#arcade .target {margin:6cqh auto 0;width:95%;position:relative}
+#arcade .target .sprite {width:25%;margin-bottom:-4cqw;position:relative;z-index:2;transform:rotate(-18deg)}
+#arcade .prompt,#arcade .choices,#arcade .board {
+  background:linear-gradient(#fff0e2,#ffe1dd);border:3px solid #fff9f7;border-radius:9cqw;
+  box-shadow:0 0 16px #ee9bff,0 3px 4px #9c519b;padding:4cqw
+}
+#arcade .prompt {position:relative;width:75%;margin:auto auto -3cqw;font-size:6cqw}
+#arcade .prompt small {display:block;font-size:4cqw}
+#arcade .choices {display:grid;grid-template-columns:1fr 1fr;gap:2cqw;padding-top:6cqw}
+#arcade .choices button {padding:5px;font-size:4cqw}
+#arcade .choices b {background:#efd6ff;padding:2px 5px;border-radius:20px;margin-right:4px}
+#arcade .right {background:#dfff93;box-shadow:0 0 8px #76d727}
+#arcade .wrong {background:#ffb1ae}
+#arcade .notice {color:white;margin:4cqw auto;font-size:4cqw;text-shadow:0 2px 4px #14085d}
+#arcade .notice button {display:block;color:#421978;margin:2cqw auto;width:54%}
+#arcade.blast .ship:before {content:"";position:absolute;bottom:80%;height:45cqh;width:5px;background:#fff5b8;box-shadow:0 0 10px 4px orange;animation:shoot .55s both;transform-origin:bottom}
+#arcade.blast .s2 {animation:pop .45s .28s forwards}
+#arcade.blast .target:before {content:"✨ 💥 ✨";font-size:9cqw;position:absolute;left:0;right:0;animation:appear .35s}
+#arcade.impact .target {animation:fall .85s}
+#arcade.impact .ship {animation:shake .2s .35s 3}
+@keyframes fall {50%{transform:translateY(23cqh) rotate(5deg);filter:drop-shadow(0 10px 9px orange)}}
+@keyframes shake {50%{transform:translateX(8px)}}
+@keyframes shoot {from{transform:scaleY(0)}to{opacity:0}}
+@keyframes pop {to{transform:scale(1.8);opacity:0}}
+@keyframes appear {from{opacity:0}}
+#arcade.final .brand {left:3%}
+#arcade.final .back+.brand {left:auto;right:3%}
+#arcade .champ {width:35%;margin:5cqh auto -8cqw}
+#arcade.final h1 {margin:0 auto -4cqw;background:linear-gradient(#dc9dff,#7931e9);width:80%;border-radius:7cqw;padding:2cqw;font-size:10cqw}
+#arcade .board {margin:0 auto 4cqw;width:94%;padding:8cqw 3cqw 5cqw}
+#arcade .prize {font-size:17cqw}
+#arcade .points,#arcade .board p,#arcade .reward {padding:2cqw;margin:2cqw auto;background:#fff5ef;border-radius:30px;box-shadow:0 2px 4px #901f6133}
+#arcade .points strong {display:block;font-size:11cqw}
+#arcade .reward {background:#7332ce;color:white}
+#arcade .versus {display:flex;align-items:center;margin:6cqw auto}
+#arcade .home,#arcade .again {font-size:5cqw;margin:2cqw;padding:3cqw 6cqw}
+#arcade details {cursor:pointer;font-size:14px}
+@media(prefers-reduced-motion:reduce){#arcade *{animation-duration:.01s!important;animation-delay:0s!important}}
+#arcade .versus>div {flex:1}
+#arcade .board p {color:#422371;font-size:4.5cqw}
+#arcade .waiting {font-size:3.6cqw;background:#ffebda;width:48%;padding:1cqw;border-radius:16px;margin:4cqh auto 0}
+#arcade .waiting .sprite {width:10cqw;filter:hue-rotate(55deg);margin-top:-4cqw}
+#arcade .waiting+.target {margin-top:1cqh}
+#arcade .spell {display:flex;gap:6px;margin:6cqw auto 2cqw}
+#arcade .spell input {background:white;flex:1;font-size:16px}
+#arcade .spell button {background:#ffda8d}
+#arcade .target .sprite {animation:arrive .55s ease-out}
+@keyframes arrive {from{transform:translate(30px,-60px) rotate(-18deg)}}
+#arcade .notice {background:#281875ad;border-radius:20px;padding:6px}
+#arcade .stage>.brand {pointer-events:none}
+#arcade .spell button {color:#471681}
+#arcade .waiting+.target {margin-top:3cqh}
+#arcade .target .sprite {animation-duration:.25s}
+#arcade.blast .target .sprite {animation:pop .45s .28s forwards}
+#arcade .live,#arcade .ai {display:block;background:#fff4df;color:#34115b;border-radius:24px;padding:7px;margin-top:6px;font-size:14px}
+#arcade .ai input {vertical-align:middle;min-height:20px;width:20px;accent-color:#7435c1}
+#arcade .code {font-size:9cqw;letter-spacing:.1em}
+#arcade .live+.target {margin-top:1cqh}
+#arcade .rematch {font-size:4.5cqw;background:#ffeaa7;color:#411970}
+#arcade .rematch:disabled {background:#fff2dd}
+#arcade .chatbar button:disabled {opacity:.45}
+
+/* Embedded in the phone frame (desktop preview and phones): fill the frame instead of the window. */
+#phone-frame {position:relative}
+#phone-frame>dialog:not([open]) {display:none}
+#phone-frame>dialog#arcade, #phone-frame>dialog#word-flip {position:absolute; inset:0; margin:0; width:100%; max-width:none; height:100%; max-height:none; z-index:60}
+#phone-frame>dialog#practice {position:absolute; inset:0; margin:auto; max-width:94%; max-height:92%; z-index:61}
+/* Word Flip popups (leave, help, settings): centred over a dimmed game. */
+#phone-frame #word-flip .wf-pop {position:absolute; top:calc(50% + var(--scroll,0px)); left:50%; translate:-50% -50%; margin:0; z-index:10; box-shadow:0 0 0 200vmax #3e211e7a}
+#phone-frame #word-flip:has(>.wf-pop[open]) {overflow:hidden}
+/* Keep the HUD clear of the phone notch in the desktop preview frame. */
+@media (min-width:481px) {#phone-frame #arcade.typing .tg-hud {padding-top:34px}}
+@media (min-width:481px) {
+  #phone-frame #arcade:not(.typing) .brand, #phone-frame #arcade:not(.typing) .stage>.back {top:34px}
+  #phone-frame #arcade.typing .stage>.back {top:34px}
+  #phone-frame>dialog#word-flip {padding-top:28px; box-sizing:border-box}
+}

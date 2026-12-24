@@ -497,8 +497,8 @@ window.getGrammarLessonData = function(item) {
 // 3. SHOP CATALOG
 // =============================================
 window.CHYHAB_SHOP_ITEMS = [
-  { id: 'pear_friend', category: 'mascot', name: 'Bạn Lê (Pear Friend)', desc: 'Đồng hành cổ vũ học từ vựng', price: 500, img: 'assets/mascots/pear_friend.png' },
-  { id: 'orange_friend', category: 'mascot', name: 'Bạn Cam (Orange Friend)', desc: 'Cổ vũ luyện viết & đặt câu AI', price: 500, img: 'assets/mascots/orange_friend.png' },
+  { id: 'pear_friend', category: 'mascot', name: 'Bạn Lê (Pear Friend)', desc: 'Đồng hành cổ vũ học từ vựng', price: 500, img: 'assets/mascots/pear_friend.webp' },
+  { id: 'orange_friend', category: 'mascot', name: 'Bạn Cam (Orange Friend)', desc: 'Cổ vũ luyện viết & đặt câu AI', price: 500, img: 'assets/mascots/orange_friend.webp' },
   { id: 'streak_shield', category: 'streak', name: 'Khiên bảo vệ Chuỗi', desc: 'Giữ nguyên Streak khi lỡ quên 1 ngày', price: 300, emoji: '🛡️' },
   { id: 'double_xp', category: 'streak', name: 'Nhân đôi XP (30 phút)', desc: 'Tăng tốc leo Bảng xếp hạng lớp', price: 250, emoji: '⚡' },
   { id: 'refill_hearts', category: 'item', name: 'Hồi đầy 3 Tim', desc: 'Tiếp tục làm bài tập không gián đoạn', price: 150, emoji: '❤️' },
@@ -512,27 +512,27 @@ window.CHYHAB_LEADERBOARDS = {
   school: {
     label: 'Trường ĐH của bạn',
     rows: [
-      { rank: 1, name: 'Minh Anh (K66 KT)', xp: 1250, av: 'assets/3d_icons/avatar_chy_3d.png?v=10' },
-      { rank: 2, name: 'Thu Hà (K65 CNTT)', xp: 1180, av: 'assets/3d_icons/avatar_cat_3d.png?v=10' },
-      { rank: 3, name: 'Quang Huy (K66 NNA)', xp: 1050, av: 'assets/3d_icons/avatar_bird_3d.png?v=10' }
+      { rank: 1, name: 'Minh Anh (K66 KT)', xp: 1250, av: 'assets/3d_icons/avatar_chy_3d.webp?v=10' },
+      { rank: 2, name: 'Thu Hà (K65 CNTT)', xp: 1180, av: 'assets/3d_icons/avatar_cat_3d.webp?v=10' },
+      { rank: 3, name: 'Quang Huy (K66 NNA)', xp: 1050, av: 'assets/3d_icons/avatar_bird_3d.webp?v=10' }
     ],
     userRank: 12
   },
   class: {
     label: 'Lớp ENG204',
     rows: [
-      { rank: 1, name: 'Gia Bảo (Nhóm 2)', xp: 890, av: 'assets/3d_icons/avatar_bird_3d.png?v=10' },
-      { rank: 2, name: 'Khánh Linh (Nhóm 1)', xp: 810, av: 'assets/3d_icons/avatar_cat_3d.png?v=10' },
-      { rank: 3, name: 'Bạn · Hương Giang', xp: 720, av: 'assets/3d_icons/avatar_chy_3d.png?v=10', isMe: true }
+      { rank: 1, name: 'Gia Bảo (Nhóm 2)', xp: 890, av: 'assets/3d_icons/avatar_bird_3d.webp?v=10' },
+      { rank: 2, name: 'Khánh Linh (Nhóm 1)', xp: 810, av: 'assets/3d_icons/avatar_cat_3d.webp?v=10' },
+      { rank: 3, name: 'Bạn · Hương Giang', xp: 720, av: 'assets/3d_icons/avatar_chy_3d.webp?v=10', isMe: true }
     ],
     userRank: 3
   },
   global: {
     label: 'Toàn hệ thống',
     rows: [
-      { rank: 1, name: 'Đức Mạnh (HUST)', xp: 2450, av: 'assets/3d_icons/avatar_chy_3d.png?v=10' },
-      { rank: 2, name: 'Ngọc Mai (FTU)', xp: 2310, av: 'assets/3d_icons/avatar_cat_3d.png?v=10' },
-      { rank: 3, name: 'Hoàng Nam (NEU)', xp: 2190, av: 'assets/3d_icons/avatar_bird_3d.png?v=10' }
+      { rank: 1, name: 'Đức Mạnh (HUST)', xp: 2450, av: 'assets/3d_icons/avatar_chy_3d.webp?v=10' },
+      { rank: 2, name: 'Ngọc Mai (FTU)', xp: 2310, av: 'assets/3d_icons/avatar_cat_3d.webp?v=10' },
+      { rank: 3, name: 'Hoàng Nam (NEU)', xp: 2190, av: 'assets/3d_icons/avatar_bird_3d.webp?v=10' }
     ],
     userRank: 48
   }

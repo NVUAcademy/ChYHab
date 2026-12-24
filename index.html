@@ -3,14 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F97316" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ChYHab AI" />
+  <link rel="manifest" href="manifest.json" />
   <title>ChYHab – Học ngoại ngữ thông minh cùng AI</title>
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/screens.css" />
+  <link rel="stylesheet" href="css/screens.css?v=2" />
   <link rel="stylesheet" href="css/extra.css?v=33" />
-  <link rel="stylesheet" href="css/upgrade.css?v=1" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/upgrade.css?v=5" />
+  <link rel="stylesheet" href="css/game-font.css">
+  <link rel="stylesheet" href="css/practice.css">
+  <link rel="stylesheet" href="css/arcade.css?v=6">
+  <link rel="stylesheet" href="css/meteor.css?v=3">
+  <link rel="stylesheet" href="css/word-flip.css?v=2">
+  <link rel="stylesheet" href="css/wallet.css">
+  <link rel="stylesheet" href="css/buddy.css?v=2">
+  <link rel="stylesheet" href="bloomville/css/bloomville.css?v=18" />
+  <link rel="stylesheet" href="css/nvu-beta-hub.css" />
 </head>
 <body>
 
@@ -25,11 +37,13 @@
       <button class="device-btn btn-home-jump" onclick="showScreen('screen-home')" style="background:#F97316;color:white;font-weight:800;border:none;box-shadow:0 2px 8px rgba(249,115,22,0.4);" title="Về Trang chủ">🏠 Trang chủ</button>
       <button class="device-btn" onclick="showScreen('screen-study')" title="Về Học tập">📖 Học tập</button>
       <button class="device-btn" onclick="showScreen('screen-grammar')" title="Lộ trình 60 Units Ngữ pháp">📘 60 Units Ngữ pháp</button>
+      <button class="device-btn" onclick="showScreen('screen-ai-roleplay')" title="Phòng luyện nói AI 2 chiều">🎙️ AI Roleplay</button>
       <button class="device-btn active" onclick="setDeviceView('iphone')" title="iPhone Frame">📱 iPhone</button>
       <button class="device-btn" onclick="setDeviceView('android')" title="Android Frame">🤖 Android</button>
       <button class="device-btn" onclick="setDeviceView('responsive')" title="Toàn màn hình">🖥️ Responsive</button>
       <button class="device-btn btn-ai-quick" onclick="openModal('modal-syllabus')" title="AI Đề Cương">⚡ Tải Đề Cương AI</button>
       <button class="device-btn btn-ai-quick" onclick="openModal('modal-mistakes')" title="AI Sửa Lỗi">🔍 Phân Tích Lỗi</button>
+      <button class="device-btn" id="btn-device-dark" onclick="toggleDarkMode()" title="Bật/Tắt Chế độ Ban đêm">🌙 Dark</button>
     </div>
   </aside>
 
@@ -67,11 +81,11 @@
               <!-- Companions: Pear Friend & Orange Friend -->
               <div class="splash-friends-row">
                 <div class="friend-bubble">
-                  <img src="assets/mascots/pear_friend.png" alt="Pear friend" />
+                  <img src="assets/mascots/pear_friend.webp" alt="Pear friend" />
                   <span>Pear</span>
                 </div>
                 <div class="friend-bubble">
-                  <img src="assets/mascots/orange_friend.png" alt="Orange friend" />
+                  <img src="assets/mascots/orange_friend.webp" alt="Orange friend" />
                   <span>Orange</span>
                 </div>
               </div>
@@ -154,7 +168,7 @@
               <span class="onboard-step-text">Bước 2 / 3</span>
             </div>
             <div class="onboard-mascot">
-              <img src="assets/mascots/chy_reading.png" alt="ChY" />
+              <img src="assets/mascots/chy_reading.webp" alt="ChY" />
             </div>
             <h2 class="onboard-title">Trình độ tiếng Anh của bạn?</h2>
             <p class="onboard-sub">Chuẩn khung CEFR Châu Âu từ A1 đến C2</p>
@@ -273,17 +287,9 @@
               <img src="assets/mascots/chy_waving.png" alt="ChY" />
             </div>
             <h2>Chào mừng bạn trở lại!</h2>
-            <div class="form-group">
-              <input type="text" placeholder="Email hoặc tên đăng nhập" class="inp" value="huonggiang@student.edu.vn" />
-            </div>
-            <div class="form-group">
-              <input type="password" placeholder="Mật khẩu" class="inp" value="••••••••" />
-            </div>
-            <button class="btn-primary btn-block" onclick="showScreen('screen-home')">Đăng nhập</button>
-            <div class="login-divider"><span>hoặc tiếp tục với</span></div>
-            <button class="btn-social" onclick="showScreen('screen-home')"><span>🌐</span> Tài khoản Google Sinh viên</button>
-            <button class="btn-social" onclick="showScreen('screen-home')"><span>🎓</span> Cổng thông tin trường Đại học</button>
-            <p class="login-footer">Chưa có tài khoản? <a href="#" onclick="event.preventDefault(); showScreen('screen-onboard-1')">Đăng ký miễn phí</a></p>
+            <p>Ví thử ẩn danh chỉ dùng mã ghép máy hoặc mã khôi phục. Không nhập thông tin trường học.</p>
+            <button class="btn-primary btn-block" onclick="ChyWallet.open(null, () => showScreen('screen-games'))">Mở ví xu thử</button>
+            <button class="btn-social" onclick="showScreen('screen-home')">Tiếp tục với dữ liệu mẫu</button>
           </div>
         </article>
 
@@ -304,7 +310,7 @@
                     <img src="assets/logo.svg" alt="ChYHab Logo" class="brand-logo-svg-small" />
                   </div>
                   <button class="landscape-bell-btn" onclick="showScreen('screen-notifications')" title="Thông báo">
-                    <img src="assets/3d_icons/bell_3d.png?v=10" alt="Bell" />
+                    <img src="assets/3d_icons/bell_3d.webp?v=10" alt="Bell" />
                     <span class="bell-alert-dot"></span>
                   </button>
                 </div>
@@ -318,7 +324,7 @@
                 <!-- Landscape Stage: Mascot on left-center, Streak & Hearts on right slope (đúng như ảnh báo cáo) -->
                 <div class="landscape-center-stage">
                   <div class="landscape-mascot-wrap">
-                    <img src="assets/mascots/sprout_bear_clean.png" alt="ChY Mascot" class="mascot-standing-img" />
+                    <img src="assets/mascots/sprout_bear_clean.webp" alt="ChY Mascot" class="mascot-standing-img" />
                   </div>
 
                   <div class="landscape-stats-right">
@@ -333,6 +339,16 @@
 
               <!-- MAIN CARDS AREA -->
               <div class="home-cards-container">
+<section id="nvu-beta-hub" aria-label="Hành trình học ChYHab beta">
+<span class="nvu-tag">BETA · HÀNH TRÌNH HỌC</span><h2>Hôm nay mình tiến bộ gì?</h2>
+<p class="nvu-small">Luyện tập cục bộ, không cần tài khoản. Không dùng dữ liệu này làm nghiên cứu; không ghi âm tự động.</p>
+<div class="nvu-tabs" role="group" aria-label="Các hoạt động">
+<button type="button" data-tab="learn" aria-pressed="true">Học</button><button type="button" data-tab="play" aria-pressed="false">Chơi</button><button type="button" data-tab="coach" aria-pressed="false">ChyBuddy</button><button type="button" data-tab="progress" aria-pressed="false">Tiến bộ</button></div>
+<div data-panel="learn"><p id="nvu-due" class="nvu-small"></p><label class="nvu-mic-label"><input id="nvu-evidence-consent" type="checkbox"> Lưu minh chứng luyện tập bổ sung trên thiết bị (tùy chọn).</label><div class="nvu-actions"><button type="button" class="nvu-primary" data-task="diagnostic">Khởi động 90 giây</button><button type="button" data-task="due">Ôn đến hạn</button><button type="button" data-task="next">Câu tiếp</button><button type="button" data-task="transfer">Vận dụng</button></div><div class="nvu-card"><p id="nvu-type" class="nvu-small"></p><strong id="nvu-q">Chọn một hoạt động để bắt đầu.</strong><div id="nvu-choices" class="nvu-actions"></div><input id="nvu-answer" aria-label="Câu trả lời" placeholder="Nhập câu trả lời" autocomplete="off" maxlength="120" hidden><button type="button" id="nvu-submit" hidden>Kiểm tra</button><p id="nvu-result" class="nvu-status" role="status"></p></div><p class="nvu-small" id="nvu-level"></p></div>
+<div data-panel="play" hidden><h3>Vườn tiến bộ</h3><p id="nvu-garden"></p><p class="nvu-small">XP luyện tập cục bộ, không phải xu ví. Trận đấu thật vẫn dùng luồng có xác nhận máy chủ.</p><label class="nvu-mic-label"><input id="nvu-adaptive-games" type="checkbox"> Tự chỉnh độ khó game luyện tập (không tác động trận có ví).</label><p id="nvu-duel-check" class="nvu-small"></p><div class="nvu-actions"><button type="button" id="nvu-duel">Word Flip / Duel hiện có</button><button type="button" id="nvu-quest">Thử nhiệm vụ nhóm demo</button></div><p id="nvu-quest-result" class="nvu-status"></p><p class="nvu-small" id="nvu-connection"></p></div>
+<div data-panel="coach" hidden><h3>ChyBuddy Explain</h3><p id="nvu-coach-q"></p><input id="nvu-coach-answer" aria-label="Câu trả lời thử lại" maxlength="120" autocomplete="off"><div class="nvu-actions"><button type="button" id="nvu-hint">Gợi ý</button><button type="button" id="nvu-coach-submit">Thử</button><button type="button" id="nvu-coach-retry">Thử lại</button></div><p id="nvu-coach-result" role="status"></p><h3>Speak &amp; Retry</h3><p>Đọc: “I would like to learn something new today.” Hoặc nhập tay.</p><p class="nvu-small" id="nvu-mic-notice"></p><label class="nvu-mic-label"><input id="nvu-mic-consent" type="checkbox"> Tôi đồng ý dùng nhận dạng giọng nói của trình duyệt.</label><div class="nvu-actions"><button type="button" id="nvu-mic">Bật mic</button><button type="button" id="nvu-stop-mic">Dừng</button></div><input id="nvu-speech-text" aria-label="Bản chép lời hoặc nhập tay" maxlength="240" autocomplete="off"><button type="button" id="nvu-manual">Xem lại câu nhập</button><p id="nvu-speech-status" role="status"></p></div>
+<div data-panel="progress" hidden><h3>Bản đồ năng lực</h3><ul id="nvu-dna"></ul><p class="nvu-small">Chỉ báo dựa trên câu đã làm, không phải điểm IELTS hay chẩn đoán.</p><h3>Teacher Pulse</h3><p id="nvu-pulse"></p><div class="nvu-actions"><button type="button" id="nvu-export">Xuất minh chứng cục bộ</button><button type="button" id="nvu-delete">Xóa hành trình</button></div><details><summary>Báo lỗi · không tự gửi</summary><select id="nvu-feedback-category" aria-label="Loại lỗi"><option value="bug">Lỗi</option><option value="accessibility">Khả năng tiếp cận</option><option value="content">Nội dung</option><option value="performance">Hiệu năng</option><option value="navigation">Điều hướng</option><option value="other">Khác</option></select><button type="button" id="nvu-feedback">Xuất phản hồi JSON</button></details><p id="nvu-data-status" role="status"></p></div>
+</section>
 
                 <!-- DAILY ACTION HUB (CTA HỌC NGAY + SRS + EXAM COUNTDOWN) -->
                 <section class="home-action-hub">
@@ -387,7 +403,7 @@
                   <!-- Header -->
                   <div class="card-mockup-header">
                     <div class="cm-title-left">
-                      <img src="assets/3d_icons/trophy_3d.png?v=10" alt="Trophy" class="cm-icon-img" />
+                      <img src="assets/3d_icons/trophy_3d.webp?v=10" alt="Trophy" class="cm-icon-img" />
                       <h3>BXH tháng</h3>
                     </div>
                     <div class="cm-dropdown-pill">
@@ -408,7 +424,7 @@
                     <div class="bxh-user-row">
                       <img src="assets/3d_icons/medal_gold_3d.png?v=10" alt="Rank 1" class="bxh-medal-img" />
                       <div class="bxh-avatar-circle">
-                        <img src="assets/3d_icons/avatar_chy_3d.png?v=10" alt="Minh Anh" />
+                        <img src="assets/3d_icons/avatar_chy_3d.webp?v=10" alt="Minh Anh" />
                       </div>
                       <span class="bxh-username">Minh Anh</span>
                       <span class="bxh-score">1.250 XP</span>
@@ -418,7 +434,7 @@
                     <div class="bxh-user-row">
                       <img src="assets/3d_icons/medal_silver_3d.png?v=10" alt="Rank 2" class="bxh-medal-img" />
                       <div class="bxh-avatar-circle">
-                        <img src="assets/3d_icons/avatar_cat_3d.png?v=10" alt="Thu Hà" />
+                        <img src="assets/3d_icons/avatar_cat_3d.webp?v=10" alt="Thu Hà" />
                       </div>
                       <span class="bxh-username">Thu Hà</span>
                       <span class="bxh-score">1.180 XP</span>
@@ -428,7 +444,7 @@
                     <div class="bxh-user-row">
                       <img src="assets/3d_icons/medal_bronze_3d.png?v=10" alt="Rank 3" class="bxh-medal-img" />
                       <div class="bxh-avatar-circle">
-                        <img src="assets/3d_icons/avatar_bird_3d.png?v=10" alt="Quang Huy" />
+                        <img src="assets/3d_icons/avatar_bird_3d.webp?v=10" alt="Quang Huy" />
                       </div>
                       <span class="bxh-username">Quang Huy</span>
                       <span class="bxh-score">1.050 XP</span>
@@ -438,7 +454,7 @@
                     <div class="bxh-user-row user-highlight-row" onclick="showScreen('screen-profile')">
                       <div class="bxh-user-rank-box">12</div>
                       <div class="bxh-avatar-circle">
-                        <img src="assets/3d_icons/avatar_chy_3d.png?v=10" alt="Hương Giang" />
+                        <img src="assets/3d_icons/avatar_chy_3d.webp?v=10" alt="Hương Giang" />
                       </div>
                       <span class="bxh-username"><strong>Bạn · Hương Giang</strong></span>
                       <span class="bxh-score">720 XP</span>
@@ -456,7 +472,7 @@
                   <!-- Header -->
                   <div class="card-mockup-header">
                     <div class="cm-title-left">
-                      <img src="assets/3d_icons/chart_3d.png?v=10" alt="Chart" class="cm-icon-img" />
+                      <img src="assets/3d_icons/chart_3d.webp?v=10" alt="Chart" class="cm-icon-img" />
                       <h3>Thời gian học</h3>
                     </div>
                   </div>
@@ -464,7 +480,7 @@
                   <!-- Subheader: 02-08/11/2026 & 105 phút tuần này -->
                   <div class="chart-info-subbar">
                     <div class="calendar-date-text">
-                      <img src="assets/3d_icons/calendar_3d.png?v=10" alt="Calendar" class="cal-icon-img" />
+                      <img src="assets/3d_icons/calendar_3d.webp?v=10" alt="Calendar" class="cal-icon-img" />
                       <span>02–08/11/2026</span>
                     </div>
                     <div class="total-week-pill">
@@ -559,7 +575,7 @@
                 <!-- CARD 3: CHI TIẾT TỪNG NGÀY (COLLAPSIBLE) -->
                 <section class="card-mockup daily-breakdown-mockup">
                   <div class="breakdown-header-title">
-                    <img src="assets/3d_icons/checklist_3d.png?v=10" alt="Chi tiết" class="cm-icon-img" />
+                    <img src="assets/3d_icons/checklist_3d.webp?v=10" alt="Chi tiết" class="cm-icon-img" />
                     <h3>Chi tiết từng ngày</h3>
                     <button class="breakdown-toggle-btn" id="btn-toggle-breakdown" onclick="toggleDailyBreakdown()">Xem 4 ngày ▾</button>
                   </div>
@@ -656,19 +672,19 @@
             <!-- Bottom Navigation Bar (5 tabs - Đúng PDF Trang 2) -->
             <nav class="bottom-nav">
               <button class="nav-btn active" onclick="showScreen('screen-home')">
-                <img src="assets/3d_icons/nav_home_3d.png?v=10" alt="Home" />
+                <img src="assets/3d_icons/nav_home_3d.webp?v=10" alt="Home" />
                 <span>Trang chủ</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-study')">
-                <img src="assets/3d_icons/nav_study_3d.png?v=10" alt="Study" />
+                <img src="assets/3d_icons/nav_study_3d.webp?v=10" alt="Study" />
                 <span>Học tập</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-games')">
-                <img src="assets/3d_icons/nav_games_3d.png?v=10" alt="Games" />
-                <span>Khu vườn</span>
+                <img src="assets/3d_icons/nav_games_3d.webp?v=10" alt="Games" />
+                <span>Trò chơi</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-shop')">
-                <img src="assets/3d_icons/nav_shop_3d.png?v=10" alt="Shop" />
+                <img src="assets/3d_icons/nav_shop_3d.webp?v=10" alt="Shop" />
                 <span>Cửa hàng</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-profile')">
@@ -690,7 +706,7 @@
                 <img src="assets/logo.svg" alt="ChYHab" class="brand-logo-svg-small" />
               </div>
               <button class="landscape-bell-btn" onclick="showScreen('screen-notifications')">
-                <img src="assets/3d_icons/bell_3d.png?v=10" alt="Bell" />
+                <img src="assets/3d_icons/bell_3d.webp?v=10" alt="Bell" />
                 <span class="bell-alert-dot"></span>
               </button>
             </header>
@@ -700,7 +716,7 @@
               <section class="card-mockup study-time-detail-card">
                 <div class="card-mockup-header">
                   <div class="cm-title-left">
-                    <img src="assets/3d_icons/chart_3d.png?v=10" alt="Chart" class="cm-icon-img" />
+                    <img src="assets/3d_icons/chart_3d.webp?v=10" alt="Chart" class="cm-icon-img" />
                     <h3>Thời gian học</h3>
                   </div>
                 </div>
@@ -709,7 +725,7 @@
                 <div class="chart-info-subbar">
                   <div class="calendar-nav-wrap">
                     <button class="cal-arrow-btn" onclick="switchStatsWeek(-1)">‹</button>
-                    <img src="assets/3d_icons/calendar_3d.png?v=10" alt="Calendar" class="cal-icon-img" />
+                    <img src="assets/3d_icons/calendar_3d.webp?v=10" alt="Calendar" class="cal-icon-img" />
                     <span class="cal-date-label" id="stats-week-label">02–08/11/2026</span>
                     <button class="cal-arrow-btn" onclick="switchStatsWeek(1)">›</button>
                   </div>
@@ -874,19 +890,19 @@
             <!-- Bottom Navigation Bar -->
             <nav class="bottom-nav">
               <button class="nav-btn active" onclick="showScreen('screen-home')">
-                <img src="assets/3d_icons/nav_home_3d.png?v=10" alt="Home" />
+                <img src="assets/3d_icons/nav_home_3d.webp?v=10" alt="Home" />
                 <span>Trang chủ</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-study')">
-                <img src="assets/3d_icons/nav_study_3d.png?v=10" alt="Study" />
+                <img src="assets/3d_icons/nav_study_3d.webp?v=10" alt="Study" />
                 <span>Học tập</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-games')">
-                <img src="assets/3d_icons/nav_games_3d.png?v=10" alt="Games" />
-                <span>Khu vườn</span>
+                <img src="assets/3d_icons/nav_games_3d.webp?v=10" alt="Games" />
+                <span>Trò chơi</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-shop')">
-                <img src="assets/3d_icons/nav_shop_3d.png?v=10" alt="Shop" />
+                <img src="assets/3d_icons/nav_shop_3d.webp?v=10" alt="Shop" />
                 <span>Cửa hàng</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-profile')">
@@ -920,14 +936,14 @@
                   <p>Chọn kỹ năng để bắt đầu buổi học hiệu quả hôm nay</p>
                 </div>
                 <div class="study-banner-mascot">
-                  <img src="assets/mascots/chy_reading.png" alt="ChY Học tập" />
+                  <img src="assets/mascots/chy_reading.webp" alt="ChY Học tập" />
                 </div>
               </section>
 
               <!-- Tiếp tục học strip (PDF Trang 3) -->
               <section class="continue-strip" onclick="showScreen('screen-vocabulary')">
                 <div class="continue-strip-icon">
-                  <img src="assets/icons/study_vocabulary.png" alt="Vocab" />
+                  <img src="assets/icons/study_vocabulary.webp" alt="Vocab" />
                 </div>
                 <div class="continue-strip-info">
                   <span class="continue-tag">Tiếp tục học</span>
@@ -949,7 +965,7 @@
                   <!-- 1. Từ vựng (Bấm vào dẫn tới Trang 3 Từ vựng) -->
                   <div class="skill-tile tile-vocab" onclick="showScreen('screen-vocabulary')">
                     <div class="tile-icon-wrap">
-                      <img src="assets/icons/study_vocabulary.png" alt="Từ vựng" />
+                      <img src="assets/icons/study_vocabulary.webp" alt="Từ vựng" />
                     </div>
                     <strong>Từ vựng</strong>
                     <span>1,240 từ đã học</span>
@@ -959,7 +975,7 @@
                   <!-- 2. Ngữ pháp (Mở lộ trình 60 Units A1-C2) -->
                   <div class="skill-tile tile-grammar" onclick="showScreen('screen-grammar')">
                     <div class="tile-icon-wrap">
-                      <img src="assets/icons/study_grammar_books.png" alt="Ngữ pháp" />
+                      <img src="assets/icons/study_grammar_books.webp" alt="Ngữ pháp" />
                     </div>
                     <strong>Ngữ pháp</strong>
                     <span id="study-grammar-sub">60 Units A1–C2 · AI</span>
@@ -969,7 +985,7 @@
                   <!-- 3. Nghe -->
                   <div class="skill-tile tile-listen" onclick="showScreen('screen-practice-listen-write')">
                     <div class="tile-icon-wrap">
-                      <img src="assets/icons/study_listen.png" alt="Nghe" />
+                      <img src="assets/icons/study_listen.webp" alt="Nghe" />
                     </div>
                     <strong>Nghe</strong>
                     <span>Hội thoại sinh viên</span>
@@ -979,27 +995,27 @@
                   <!-- 4. Nói -->
                   <div class="skill-tile tile-speak" onclick="showScreen('screen-practice-pronunciation')">
                     <div class="tile-icon-wrap">
-                      <img src="assets/icons/study_speak.png" alt="Nói" />
+                      <img src="assets/icons/study_speak.webp" alt="Nói" />
                     </div>
                     <strong>Nói</strong>
                     <span>Luyện phát âm AI</span>
                     <div class="tile-arrow">›</div>
                   </div>
 
-                  <!-- 5. Đọc -->
-                  <div class="skill-tile tile-read" onclick="openModal('modal-syllabus')">
+                  <!-- 5. Đọc (Mở màn hình Đọc hiểu & Chạm dịch từ kiểu LingQ/Kindle) -->
+                  <div class="skill-tile tile-read" onclick="showScreen('screen-reading')">
                     <div class="tile-icon-wrap">
-                      <img src="assets/icons/study_read.png" alt="Đọc" />
+                      <img src="assets/icons/study_read.webp" alt="Đọc" />
                     </div>
                     <strong>Đọc</strong>
-                    <span>Giáo trình & Đề cương</span>
+                    <span>Đọc hiểu · Chạm tra từ</span>
                     <div class="tile-arrow">›</div>
                   </div>
 
                   <!-- 6. Viết -->
                   <div class="skill-tile tile-write" onclick="showScreen('screen-practice-sentence')">
                     <div class="tile-icon-wrap">
-                      <img src="assets/icons/study_write.png" alt="Viết" />
+                      <img src="assets/icons/study_write.webp" alt="Viết" />
                     </div>
                     <strong>Viết</strong>
                     <span>Đặt câu chấm AI A1-C2</span>
@@ -1018,9 +1034,10 @@
                   </div>
                 </div>
                 <p>AI đã phân tích và tự động đồng bộ đề cương học phần tiếng Anh của bạn với 45 bài tập bám sát.</p>
-                <div class="ai-rm-actions">
-                  <button class="btn-sm-orange" onclick="openModal('modal-syllabus')">Tải đề cương mới</button>
-                  <button class="btn-sm-outline" onclick="showScreen('screen-vocab-library')">Xem danh sách giáo trình</button>
+                <div class="ai-rm-actions" style="flex-wrap:wrap;">
+                  <button class="btn-sm-orange" onclick="openModal('modal-syllabus')">⚡ Tải đề cương AI</button>
+                  <button class="btn-sm-orange" style="background:#0284C7;" onclick="showScreen('screen-ai-roleplay')">🎙️ Luyện nói AI 2 chiều</button>
+                  <button class="btn-sm-outline" onclick="showScreen('screen-vocab-library')">Xem giáo trình</button>
                 </div>
               </section>
 
@@ -1030,19 +1047,19 @@
             <!-- Bottom Nav -->
             <nav class="bottom-nav">
               <button class="nav-btn" onclick="showScreen('screen-home')">
-                <img src="assets/3d_icons/nav_home_3d.png?v=10" alt="Home" />
+                <img src="assets/3d_icons/nav_home_3d.webp?v=10" alt="Home" />
                 <span>Trang chủ</span>
               </button>
               <button class="nav-btn active" onclick="showScreen('screen-study')">
-                <img src="assets/3d_icons/nav_study_3d.png?v=10" alt="Study" />
+                <img src="assets/3d_icons/nav_study_3d.webp?v=10" alt="Study" />
                 <span>Học tập</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-games')">
-                <img src="assets/3d_icons/nav_games_3d.png?v=10" alt="Games" />
-                <span>Khu vườn</span>
+                <img src="assets/3d_icons/nav_games_3d.webp?v=10" alt="Games" />
+                <span>Trò chơi</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-shop')">
-                <img src="assets/3d_icons/nav_shop_3d.png?v=10" alt="Shop" />
+                <img src="assets/3d_icons/nav_shop_3d.webp?v=10" alt="Shop" />
                 <span>Cửa hàng</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-profile')">
@@ -1175,6 +1192,270 @@
         </article>
 
         <!-- ==========================================
+             08D. PHÒNG LUYỆN NÓI & TRỢ LÝ GIỌNG NÓI THỜI GIAN THỰC (SESAME LIVE VOICE AI)
+             ========================================== -->
+        <article class="screen" id="screen-ai-roleplay">
+          <div class="app-layout">
+            <header class="screen-header">
+              <button class="btn-back" onclick="stopSesameLiveCall(); showScreen('screen-study')">
+                <img src="assets/icons/action_back.png" alt="back" />
+              </button>
+              <h2 style="font-size:15.5px;">🎙️ AI Live Voice (Sesame)</h2>
+              <button class="btn-audio-mini" onclick="promptGeminiApiKey()" title="Cấu hình Google AI Studio Key" style="font-size:11px;padding:4px 8px;">🔑 API Key</button>
+            </header>
+
+            <div class="screen-scroll">
+              <!-- Scenario Selector -->
+              <div class="rp-scenario-tabs" id="rp-scenario-tabs">
+                <button class="rp-tab-btn active" onclick="switchRoleplayScenario('free', this)">🟢 Trò chuyện Tự do</button>
+                <button class="rp-tab-btn" onclick="switchRoleplayScenario('vstep', this)">🎓 Thi nói VSTEP B2</button>
+                <button class="rp-tab-btn" onclick="switchRoleplayScenario('interview', this)">💼 Phỏng vấn Thực tập</button>
+                <button class="rp-tab-btn" onclick="switchRoleplayScenario('defense', this)">📊 Bảo vệ Đồ án</button>
+              </div>
+
+              <!-- SESAME-STYLE REAL-TIME VOICE + HUMAN LIP-SYNC STAGE -->
+              <section class="sesame-stage-card">
+                <div class="sesame-top-bar">
+                  <span class="sesame-live-badge">
+                    <span class="sesame-live-dot"></span>
+                    <span id="sesame-model-label">Gemini 3.8 Flash · Live</span>
+                  </span>
+                  <button class="view-mode-pill-btn" id="btn-toggle-avatar-mode" onclick="toggleSesameAvatarMode()">🟢 Xem Quả cầu</button>
+                  <div class="sesame-persona-switch">
+                    <button class="sesame-persona-btn active" id="btn-persona-maya" onclick="switchSesamePersona('maya')">🌸 Maya (US)</button>
+                    <button class="sesame-persona-btn" id="btn-persona-miles" onclick="switchSesamePersona('miles')">🌊 Miles (UK)</button>
+                  </div>
+                </div>
+
+                <!-- 1. REAL-TIME TALKING HUMAN AI TUTOR (DEFAULT) -->
+                <div class="human-avatar-wrap" id="human-avatar-wrap" onclick="handleSesameOrbTap()" title="Chạm vào giảng viên để nói hoặc ngắt lời">
+                  <svg class="human-avatar-svg" id="human-avatar-svg" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <radialGradient id="skinGrad" cx="45%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#FFE4D6" />
+                        <stop offset="65%" stop-color="#F7C5AD" />
+                        <stop offset="100%" stop-color="#E29E82" />
+                      </radialGradient>
+                      <linearGradient id="hairMaya" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#5C3317" />
+                        <stop offset="50%" stop-color="#3B1E0D" />
+                        <stop offset="100%" stop-color="#241107" />
+                      </linearGradient>
+                      <linearGradient id="hairMiles" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1E293B" />
+                        <stop offset="100%" stop-color="#0F172A" />
+                      </linearGradient>
+                      <linearGradient id="blazerMaya" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#EA580C" />
+                        <stop offset="100%" stop-color="#9A3412" />
+                      </linearGradient>
+                      <linearGradient id="blazerMiles" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#1E3A8A" />
+                        <stop offset="100%" stop-color="#172554" />
+                      </linearGradient>
+                      <clipPath id="mouthClip">
+                        <ellipse id="tutor-mouth-clip-shape" cx="100" cy="127" rx="14" ry="5" />
+                      </clipPath>
+                    </defs>
+
+                    <!-- Back Hair (Maya long waves) -->
+                    <g id="tutor-hair-back-maya">
+                      <path d="M 42 75 C 32 115, 34 165, 48 195 L 152 195 C 166 165, 168 115, 158 75 Z" fill="url(#hairMaya)" />
+                    </g>
+
+                    <!-- Neck & Shoulders / Blazer -->
+                    <path d="M 83 142 L 83 168 L 117 168 L 117 142 Z" fill="#E8A98E" />
+                    <path d="M 83 148 Q 100 158 117 148 L 117 156 Q 100 164 83 156 Z" fill="#D48B6E" opacity="0.55" />
+                    <path id="tutor-shirt" d="M 75 162 L 100 188 L 125 162 L 125 210 L 75 210 Z" fill="#FFFFFF" />
+                    <path id="tutor-blazer" d="M 32 174 C 46 160, 72 158, 82 160 L 100 192 L 118 160 C 128 158, 154 160, 168 174 L 176 210 L 24 210 Z" fill="url(#blazerMaya)" />
+
+                    <!-- Ears -->
+                    <ellipse cx="52" cy="100" rx="7" ry="12" fill="#F0B499" />
+                    <ellipse cx="148" cy="100" rx="7" ry="12" fill="#F0B499" />
+
+                    <!-- Head & Dynamic Jaw Group -->
+                    <g id="tutor-head-group">
+                      <path id="tutor-face-shape" d="M 55 72 C 55 40, 145 40, 145 72 C 146 105, 140 132, 122 145 C 109 154, 91 154, 78 145 C 60 132, 54 105, 55 72 Z" fill="url(#skinGrad)" />
+
+                      <!-- Soft Cheek Blush -->
+                      <ellipse cx="70" cy="110" rx="11" ry="6" fill="#F43F5E" opacity="0.16" />
+                      <ellipse cx="130" cy="110" rx="11" ry="6" fill="#F43F5E" opacity="0.16" />
+
+                      <!-- Eyebrows (animated) -->
+                      <g id="tutor-brows" style="transition: transform 0.15s ease;">
+                        <path d="M 67 79 Q 79 73 89 78" stroke="#3B1E0D" stroke-width="3.2" stroke-linecap="round" fill="none" />
+                        <path d="M 111 78 Q 121 73 133 79" stroke="#3B1E0D" stroke-width="3.2" stroke-linecap="round" fill="none" />
+                      </g>
+
+                      <!-- Eyes Open -->
+                      <g id="tutor-eyes-open">
+                        <ellipse cx="78" cy="91" rx="10.5" ry="7.2" fill="#FFFFFF" />
+                        <ellipse cx="122" cy="91" rx="10.5" ry="7.2" fill="#FFFFFF" />
+                        <g id="tutor-pupils" style="transition: transform 0.15s ease;">
+                          <circle cx="78" cy="91" r="5.5" fill="#4A2511" />
+                          <circle cx="78" cy="91" r="2.8" fill="#111827" />
+                          <circle cx="76" cy="89" r="1.8" fill="#FFFFFF" />
+                          <circle cx="122" cy="91" r="5.5" fill="#4A2511" />
+                          <circle cx="122" cy="91" r="2.8" fill="#111827" />
+                          <circle cx="120" cy="89" r="1.8" fill="#FFFFFF" />
+                        </g>
+                        <path d="M 66 89 Q 78 81 89 89" stroke="#241107" stroke-width="2.4" stroke-linecap="round" fill="none" />
+                        <path d="M 111 89 Q 122 81 134 89" stroke="#241107" stroke-width="2.4" stroke-linecap="round" fill="none" />
+                      </g>
+
+                      <!-- Eyes Closed (Blink state) -->
+                      <g id="tutor-eyes-closed" style="display:none;">
+                        <path d="M 67 92 Q 78 98 89 92" stroke="#241107" stroke-width="2.6" stroke-linecap="round" fill="none" />
+                        <path d="M 111 92 Q 122 98 133 92" stroke="#241107" stroke-width="2.6" stroke-linecap="round" fill="none" />
+                      </g>
+
+                      <!-- Glasses for Miles (Hidden for Maya) -->
+                      <g id="tutor-glasses-miles" style="display:none;">
+                        <rect x="64" y="82" width="28" height="19" rx="5" fill="none" stroke="#334155" stroke-width="2.2" />
+                        <rect x="108" y="82" width="28" height="19" rx="5" fill="none" stroke="#334155" stroke-width="2.2" />
+                        <line x1="92" y1="90" x2="108" y2="90" stroke="#334155" stroke-width="2.2" />
+                      </g>
+
+                      <!-- Nose -->
+                      <path d="M 100 93 L 98 109 Q 100 112 104 110" stroke="#C87D5F" stroke-width="2.2" stroke-linecap="round" fill="none" />
+
+                      <!-- ARTICULATED LIP-SYNC MOUTH (60-FPS VISEME RIG) -->
+                      <g id="tutor-mouth-group">
+                        <!-- Inner mouth cavity -->
+                        <ellipse id="tutor-mouth-cavity" cx="100" cy="127" rx="13" ry="1.8" fill="#5A1219" />
+                        <!-- Teeth & Tongue clipped inside mouth cavity -->
+                        <g clip-path="url(#mouthClip)">
+                          <rect id="tutor-teeth-top" x="86" y="119" width="28" height="6" rx="2" fill="#FFFFFF" />
+                          <ellipse id="tutor-tongue" cx="100" cy="134" rx="10" ry="6" fill="#E11D48" />
+                          <rect id="tutor-teeth-bot" x="88" y="132" width="24" height="5" rx="2" fill="#F8FAFC" />
+                        </g>
+                        <!-- Lip outline / smile corners -->
+                        <ellipse id="tutor-lips-border" cx="100" cy="127" rx="13.5" ry="2.2" fill="none" stroke="#C84B58" stroke-width="3.2" />
+                        <path id="tutor-smile-corners" d="M 84 126 Q 86 128 87 127 M 116 126 Q 114 128 113 127" stroke="#A3333F" stroke-width="2" stroke-linecap="round" fill="none" />
+                      </g>
+
+                      <!-- Front Hair Maya -->
+                      <g id="tutor-hair-front-maya">
+                        <path d="M 52 80 C 48 42, 82 28, 104 32 C 128 28, 152 44, 148 80 C 140 58, 118 48, 96 56 C 74 62, 60 66, 52 80 Z" fill="url(#hairMaya)" />
+                      </g>
+
+                      <!-- Front Hair Miles (Hidden by default) -->
+                      <g id="tutor-hair-front-miles" style="display:none;">
+                        <path d="M 53 76 C 50 38, 80 28, 102 30 C 126 28, 150 40, 147 76 C 141 54, 122 46, 100 48 C 78 48, 60 56, 53 76 Z" fill="url(#hairMiles)" />
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- 2. ORGANIC VOICE ORB (HIDDEN BY DEFAULT, TOGGLEABLE) -->
+                <div class="sesame-orb-container hidden" id="sesame-orb" onclick="handleSesameOrbTap()">
+                  <div class="sesame-orb-ring"></div>
+                  <div class="sesame-orb-ring ring-2"></div>
+                  <div class="sesame-orb-core" id="sesame-orb-core">
+                    <span class="sesame-orb-emoji" id="sesame-orb-emoji">🎙️</span>
+                    <span class="sesame-orb-hint" id="sesame-orb-hint">CHẠM ĐỂ NÓI</span>
+                  </div>
+                </div>
+
+                <div class="sesame-status-title" id="sesame-status-title">Maya đang sẵn sàng trò chuyện</div>
+                <div class="sesame-status-sub" id="sesame-status-sub">Chạm vào quả cầu hoặc bấm "Bắt đầu gọi" để hội thoại rảnh tay</div>
+
+                <!-- Live Subtitles (User + AI + Vietnamese) -->
+                <div class="sesame-caption-box">
+                  <div class="sesame-caption-user" id="sesame-caption-user">🎙️ Bạn: (Chưa nói — hãy nói hoặc chọn gợi ý bên dưới)</div>
+                  <div class="sesame-caption-ai" id="sesame-caption-ai">"Hey there! I'm Maya, your live English companion. What's on your mind today?"</div>
+                  <div class="sesame-caption-vi" id="sesame-caption-vi">Chào bạn! Mình là Maya, trợ lý luyện nói trực tiếp của bạn. Hôm nay bạn muốn trò chuyện về chủ đề gì?</div>
+                </div>
+
+                <!-- Instant CEFR Coaching Whisper -->
+                <div class="sesame-coach-whisper" id="sesame-coach-whisper">
+                  ✨ <strong>Mẹo phản xạ (Sesame Live):</strong> Khi AI đang nói, bạn có thể chạm vào quả cầu để <strong>ngắt lời (Barge-in)</strong> và nói tiếp bất cứ lúc nào y như gọi điện thật!
+                </div>
+
+                <!-- Call Controls -->
+                <div class="sesame-call-controls">
+                  <button class="btn-sesame-call start-call" id="btn-sesame-call-toggle" onclick="toggleSesameLiveCall()">
+                    📞 Bắt đầu gọi (Hands-Free)
+                  </button>
+                  <button class="btn-sesame-call secondary-call" onclick="replayLastSesameAiAudio()">
+                    🔊 Nghe lại
+                  </button>
+                </div>
+              </section>
+
+              <!-- Smart Reply Suggestions -->
+              <div class="rp-suggestions-row" id="rp-suggestions-row"></div>
+
+              <!-- Text Input & Push-to-Talk Bar -->
+              <div class="rp-input-bar">
+                <button class="rp-mic-btn" id="rp-mic-btn" onclick="startRoleplayVoiceInput()" title="Nhấn để nói bằng tiếng Anh">🎙️</button>
+                <input type="text" id="rp-user-input" placeholder="Nói trực tiếp qua mic hoặc gõ tiếng Anh tại đây..." />
+                <button class="rp-send-btn" onclick="sendRoleplayMessage()">➤</button>
+              </div>
+
+              <!-- Transcript History Drawer -->
+              <details style="margin-top:12px;">
+                <summary style="font-size:12px;font-weight:800;color:#6B7280;cursor:pointer;">📜 Xem lịch sử hội thoại chi tiết</summary>
+                <div class="rp-chat-box" id="rp-chat-box" style="margin-top:8px;max-height:220px;min-height:100px;"></div>
+              </details>
+
+              <div style="height: 30px;"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             08E. ĐỌC HIỂU HỌC THUẬT & NGHE HỘI THOẠI (TAP-TO-LOOKUP)
+             ========================================== -->
+        <article class="screen" id="screen-reading">
+          <div class="app-layout">
+            <header class="screen-header">
+              <button class="btn-back" onclick="showScreen('screen-study')">
+                <img src="assets/icons/action_back.png" alt="back" />
+              </button>
+              <h2 style="font-size:16px;">📖 Đọc &amp; Nghe Hiểu</h2>
+              <button class="btn-audio-mini" onclick="speakReadingPassage()" title="Nghe toàn bài">🔊 Đọc bài</button>
+            </header>
+
+            <div class="screen-scroll">
+              <div class="gl-tabs">
+                <button class="gl-tab-btn active" id="rd-tab-academic" onclick="switchReadingTopic('academic')">📖 Bài đọc Học thuật</button>
+                <button class="gl-tab-btn" id="rd-tab-dialogue" onclick="switchReadingTopic('dialogue')">🎧 Hội thoại Sinh viên</button>
+              </div>
+
+              <p style="font-size:11.5px;color:#EA580C;font-weight:800;margin-bottom:8px;">
+                💡 Chạm vào các từ được tô cam trong bài để tra nhanh IPA, nghĩa, nghe phát âm và lưu vào SRS!
+              </p>
+
+              <!-- Floating Tap-to-Lookup Dictionary Card -->
+              <div class="tap-lookup-popup hidden" id="tap-lookup-popup">
+                <div class="tap-lookup-info">
+                  <strong id="tap-lookup-word">syllabus /ˈsɪl.ə.bəs/</strong>
+                  <span id="tap-lookup-meaning">danh từ · Đề cương môn học</span>
+                </div>
+                <div class="tap-lookup-actions">
+                  <button class="btn-audio-mini" id="tap-lookup-audio" onclick="speakWord('syllabus')">🔊</button>
+                  <button class="btn-sm-orange" id="tap-lookup-save" onclick="saveTappedWordToSrs()">+ Lưu SRS</button>
+                </div>
+              </div>
+
+              <!-- Reading Passage with interactive tap-words -->
+              <div class="reading-passage-card" id="reading-passage-body"></div>
+
+              <!-- Reading Comprehension Quiz -->
+              <div class="gl-card">
+                <h3 style="margin-bottom:8px;font-size:14px;">📝 Câu hỏi Đọc / Nghe hiểu (+35 XP)</h3>
+                <div class="gl-quiz-q" id="rd-quiz-q" style="font-size:13.5px;"></div>
+                <div class="gl-quiz-opts" id="rd-quiz-opts"></div>
+                <div class="gl-explain-box hidden" id="rd-quiz-explain"></div>
+              </div>
+
+              <div style="height: 36px;"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==========================================
              09. TỪ VỰNG LANDING (PAGE 3 PDF MIDDLE)
              ========================================== -->
         <article class="screen" id="screen-vocabulary">
@@ -1198,7 +1479,7 @@
                 <div class="option-big-card orange-glow" onclick="showScreen('screen-vocab-library')">
                   <div class="opt-card-left">
                     <div class="opt-icon-circle opt-icon-plain">
-                      <img src="assets/icons/vocab_set_books.png" alt="Bộ từ vựng" />
+                      <img src="assets/icons/vocab_set_books.webp" alt="Bộ từ vựng" />
                     </div>
                     <div class="opt-card-text">
                       <h3>Bộ từ vựng</h3>
@@ -1211,7 +1492,7 @@
                 <div class="option-big-card blue-glow" onclick="showScreen('screen-vocab-modes')">
                   <div class="opt-card-left">
                     <div class="opt-icon-circle opt-icon-plain">
-                      <img src="assets/icons/vocab_learn_open_book.png" alt="Học từ vựng" />
+                      <img src="assets/icons/vocab_learn_open_book.webp" alt="Học từ vựng" />
                     </div>
                     <div class="opt-card-text">
                       <h3>Học từ vựng</h3>
@@ -1257,23 +1538,23 @@
               </button>
               <h2>Bộ từ vựng</h2>
               <button class="icon-btn" onclick="openModal('modal-syllabus')">
-                <img src="assets/icons/nav_add.png" alt="Thêm" />
+                <img src="assets/icons/nav_add.webp" alt="Thêm" />
               </button>
             </header>
 
             <div class="screen-scroll">
               <!-- Search bar (PDF Trang 3) -->
               <div class="library-search-box">
-                <img src="assets/icons/nav_search.png" alt="search" class="search-ico" />
+                <img src="assets/icons/nav_search.webp" alt="search" class="search-ico" />
                 <input type="text" placeholder="Tìm bộ từ vựng, giáo trình..." class="search-field" id="vocab-search-inp" oninput="filterVocabBooks(this.value)" />
                 <button class="filter-ico-btn" onclick="openModal('modal-syllabus')">
-                  <img src="assets/icons/nav_filter.png" alt="Filter" />
+                  <img src="assets/icons/nav_filter.webp" alt="Filter" />
                 </button>
               </div>
 
               <!-- Bộ từ vựng của tôi (8 bộ >) -->
               <div class="my-sets-banner" onclick="showScreen('screen-vocab-modes')">
-                <img src="assets/icons/vocab_my_sets.png" alt="Bộ từ vựng của tôi" class="my-sets-icon" />
+                <img src="assets/icons/vocab_my_sets.webp" alt="Bộ từ vựng của tôi" class="my-sets-icon" />
                 <div class="my-sets-info">
                   <strong>Bộ từ vựng của tôi</strong>
                   <span>8 bộ đang lưu · 3 bộ đang học</span>
@@ -1284,15 +1565,15 @@
               <!-- Action buttons: Tải từ vựng lên | Tạo bộ mới -->
               <div class="action-buttons-row">
                 <button class="btn-action-lib" onclick="openModal('modal-syllabus')">
-                  <img src="assets/icons/action_upload.png" alt="Upload" />
+                  <img src="assets/icons/action_upload.webp" alt="Upload" />
                   <span>⬆ Tải từ vựng lên</span>
                 </button>
                 <button class="btn-action-lib" onclick="openModal('modal-ocr')">
-                  <img src="assets/icons/study_read.png" alt="Camera" />
+                  <img src="assets/icons/study_read.webp" alt="Camera" />
                   <span>📷 Nhận diện ảnh AI</span>
                 </button>
                 <button class="btn-action-lib" onclick="openCreateSetDialog()">
-                  <img src="assets/icons/nav_add.png" alt="Create" />
+                  <img src="assets/icons/nav_add.webp" alt="Create" />
                   <span>✏ Tạo bộ mới</span>
                 </button>
               </div>
@@ -1306,7 +1587,7 @@
                 <div class="suggested-list">
                   <!-- Giao tiếp hằng ngày (B1 · 60 từ · Theo mục tiêu của bạn) -->
                   <div class="suggested-row" onclick="showScreen('screen-vocab-modes')">
-                    <img src="assets/icons/suggest_communication.png" alt="Giao tiếp" class="suggested-row-icon" />
+                    <img src="assets/icons/suggest_communication.webp" alt="Giao tiếp" class="suggested-row-icon" />
                     <div class="suggested-row-text">
                       <strong>Giao tiếp hằng ngày</strong>
                       <span>B1 · 60 từ · Theo mục tiêu của bạn</span>
@@ -1316,7 +1597,7 @@
 
                   <!-- Du lịch & trải nghiệm (B1 · 40 từ · Theo sở thích) -->
                   <div class="suggested-row" onclick="showScreen('screen-vocab-modes')">
-                    <img src="assets/icons/suggest_travel.png" alt="Du lịch" class="suggested-row-icon" />
+                    <img src="assets/icons/suggest_travel.webp" alt="Du lịch" class="suggested-row-icon" />
                     <div class="suggested-row-text">
                       <strong>Du lịch & Trải nghiệm</strong>
                       <span>B1 · 40 từ · Theo sở thích của bạn</span>
@@ -1346,7 +1627,7 @@
                   <!-- Destination B1 -->
                   <div class="book-card" data-level="b1-b2" onclick="showScreen('screen-vocab-modes')">
                     <div class="book-cover">
-                      <img src="assets/icons/book_destination_b1.png" alt="Destination B1" />
+                      <img src="assets/icons/book_destination_b1.webp" alt="Destination B1" />
                     </div>
                     <div class="book-details">
                       <strong>Destination B1</strong>
@@ -1357,7 +1638,7 @@
                   <!-- Destination B2 -->
                   <div class="book-card" data-level="b1-b2" onclick="showScreen('screen-vocab-modes')">
                     <div class="book-cover">
-                      <img src="assets/icons/book_destination_b2.png" alt="Destination B2" />
+                      <img src="assets/icons/book_destination_b2.webp" alt="Destination B2" />
                     </div>
                     <div class="book-details">
                       <strong>Destination B2</strong>
@@ -1369,7 +1650,7 @@
                   <div class="book-card" data-level="a1-a2" onclick="showScreen('screen-vocab-modes')">
                     <div class="book-cover">
                       <span class="book-badge">A2</span>
-                      <img src="assets/icons/book_evinu_elementary.png" alt="EVinU Elementary" />
+                      <img src="assets/icons/book_evinu_elementary.webp" alt="EVinU Elementary" />
                     </div>
                     <div class="book-details">
                       <strong>EV in Use Elementary</strong>
@@ -1381,7 +1662,7 @@
                   <div class="book-card" data-level="b1-b2" onclick="showScreen('screen-vocab-modes')">
                     <div class="book-cover">
                       <span class="book-badge">B1</span>
-                      <img src="assets/icons/book_evinu_intermediate.png" alt="EVinU Intermediate" />
+                      <img src="assets/icons/book_evinu_intermediate.webp" alt="EVinU Intermediate" />
                     </div>
                     <div class="book-details">
                       <strong>EV in Use Pre-Int & Int</strong>
@@ -1393,7 +1674,7 @@
                   <div class="book-card" data-level="b1-b2" onclick="showScreen('screen-vocab-modes')">
                     <div class="book-cover">
                       <span class="book-badge">B2</span>
-                      <img src="assets/icons/book_evinu_upper.png" alt="EVinU Upper-Int" />
+                      <img src="assets/icons/book_evinu_upper.webp" alt="EVinU Upper-Int" />
                     </div>
                     <div class="book-details">
                       <strong>EV in Use Upper-Int</strong>
@@ -1405,7 +1686,7 @@
                   <div class="book-card" data-level="c1-c2" onclick="showScreen('screen-vocab-modes')">
                     <div class="book-cover">
                       <span class="book-badge">C1</span>
-                      <img src="assets/icons/book_evinu_advanced.png" alt="EVinU Advanced" />
+                      <img src="assets/icons/book_evinu_advanced.webp" alt="EVinU Advanced" />
                     </div>
                     <div class="book-details">
                       <strong>EV in Use Advanced</strong>
@@ -1438,7 +1719,7 @@
             <div class="screen-scroll">
               <!-- Chọn bộ từ vựng -->
               <div class="choose-set-row" onclick="showScreen('screen-vocab-library')">
-                <img src="assets/icons/mode_choose_set.png" alt="Chọn bộ từ vựng" class="choose-set-ico" />
+                <img src="assets/icons/mode_choose_set.webp" alt="Chọn bộ từ vựng" class="choose-set-ico" />
                 <strong>Chọn bộ từ vựng</strong>
                 <span class="choose-set-arrow">›</span>
               </div>
@@ -1458,7 +1739,7 @@
                 <div class="mode-list-item" onclick="showScreen('screen-practice-flashcard')">
                   <div class="mode-item-left">
                     <span class="mode-number">1</span>
-                    <img src="assets/icons/practice_flashcard.png" alt="Flashcard" class="mode-ico" />
+                    <img src="assets/icons/practice_flashcard.webp" alt="Flashcard" class="mode-ico" />
                     <div class="mode-item-info">
                       <strong>Flashcard</strong>
                       <span>Lật thẻ 2 mặt tiếng Anh & Tiếng Việt kèm ví dụ</span>
@@ -1471,7 +1752,7 @@
                 <div class="mode-list-item" onclick="showScreen('screen-practice-pronunciation')">
                   <div class="mode-item-left">
                     <span class="mode-number">2</span>
-                    <img src="assets/icons/practice_pronunciation.png" alt="Phát âm" class="mode-ico" />
+                    <img src="assets/icons/practice_pronunciation.webp" alt="Phát âm" class="mode-ico" />
                     <div class="mode-item-info">
                       <strong>Phát âm</strong>
                       <span>Luyện đọc với mic & Chấm điểm % AI chuẩn xác</span>
@@ -1484,7 +1765,7 @@
                 <div class="mode-list-item" onclick="showScreen('screen-practice-choose')">
                   <div class="mode-item-left">
                     <span class="mode-number">3</span>
-                    <img src="assets/icons/practice_choose_meaning.png" alt="Chọn nghĩa" class="mode-ico" />
+                    <img src="assets/icons/practice_choose_meaning.webp" alt="Chọn nghĩa" class="mode-ico" />
                     <div class="mode-item-info">
                       <strong>Chọn nghĩa & Chọn từ</strong>
                       <span>Trắc nghiệm 4 đáp án A, B, C, D hai chiều EN-VI</span>
@@ -1497,7 +1778,7 @@
                 <div class="mode-list-item" onclick="showScreen('screen-practice-typing')">
                   <div class="mode-item-left">
                     <span class="mode-number">4</span>
-                    <img src="assets/icons/practice_typing.png" alt="Gõ từ" class="mode-ico" />
+                    <img src="assets/icons/practice_typing.webp" alt="Gõ từ" class="mode-ico" />
                     <div class="mode-item-info">
                       <strong>Gõ từ</strong>
                       <span>Nhìn nghĩa tiếng Việt, gõ từ tiếng Anh có bàn phím</span>
@@ -1510,7 +1791,7 @@
                 <div class="mode-list-item" onclick="showScreen('screen-practice-listen-write')">
                   <div class="mode-item-left">
                     <span class="mode-number">5</span>
-                    <img src="assets/icons/practice_listen_write.png" alt="Nghe viết" class="mode-ico" />
+                    <img src="assets/icons/practice_listen_write.webp" alt="Nghe viết" class="mode-ico" />
                     <div class="mode-item-info">
                       <strong>Nghe viết</strong>
                       <span>Nghe phát âm loa to, chọn tốc độ & chép chính tả</span>
@@ -1523,7 +1804,7 @@
                 <div class="mode-list-item" onclick="showScreen('screen-practice-complete')">
                   <div class="mode-item-left">
                     <span class="mode-number">6</span>
-                    <img src="assets/icons/practice_complete_sentence.png" alt="Hoàn thành câu" class="mode-ico" />
+                    <img src="assets/icons/practice_complete_sentence.webp" alt="Hoàn thành câu" class="mode-ico" />
                     <div class="mode-item-info">
                       <strong>Chọn từ hoàn thành câu</strong>
                       <span>Điền từ vào ngữ cảnh câu ví dụ thực tế có hình ảnh</span>
@@ -1536,7 +1817,7 @@
                 <div class="mode-list-item" onclick="showScreen('screen-practice-fill')">
                   <div class="mode-item-left">
                     <span class="mode-number">7</span>
-                    <img src="assets/icons/practice_fill_paragraph.png" alt="Điền đoạn văn" class="mode-ico" />
+                    <img src="assets/icons/practice_fill_paragraph.webp" alt="Điền đoạn văn" class="mode-ico" />
                     <div class="mode-item-info">
                       <strong>Điền từ vào đoạn văn</strong>
                       <span>Ngân hàng từ: book, school, teacher vào bài văn</span>
@@ -1549,7 +1830,7 @@
                 <div class="mode-list-item" onclick="showScreen('screen-practice-sentence')">
                   <div class="mode-item-left">
                     <span class="mode-number">8</span>
-                    <img src="assets/icons/practice_write_sentence.png" alt="Đặt câu" class="mode-ico" />
+                    <img src="assets/icons/practice_write_sentence.webp" alt="Đặt câu" class="mode-ico" />
                     <div class="mode-item-info">
                       <strong>Đặt câu (AI Chấm A1 - C2)</strong>
                       <span>Tự viết câu với từ "experience", AI nhận xét & sửa lỗi</span>
@@ -1578,12 +1859,12 @@
               </button>
               <h2 class="fc-screen-title">Flashcard</h2>
               <button class="icon-btn" onclick="event.stopPropagation()">
-                <img src="assets/icons/action_settings.png" alt="Cài đặt" />
+                <img src="assets/icons/action_settings.webp" alt="Cài đặt" />
               </button>
             </header>
 
             <div class="fc-progress-strip">
-              <img src="assets/icons/flashcard_set_tag.png" alt="" class="fc-set-icon" />
+              <img src="assets/icons/flashcard_set_tag.webp" alt="" class="fc-set-icon" />
               <div class="fc-title-stack">
                 <span>Giao tiếp hằng ngày · <strong>3/20</strong></span>
                 <div class="practice-progress-bar">
@@ -1601,14 +1882,14 @@
                     <div class="fc-lang-label">
                       <span>Tiếng Anh</span>
                       <button class="fc-bookmark-btn" onclick="event.stopPropagation(); toggleBookmark(this)">
-                        <img src="assets/icons/action_bookmark.png" alt="Lưu vào ghi chú" />
+                        <img src="assets/icons/action_bookmark.webp" alt="Lưu vào ghi chú" />
                       </button>
                     </div>
                     <h2 class="card-word">book</h2>
                     <div class="card-word-type">noun · danh từ</div>
                     <div class="card-phonetic">/bʊk/</div>
                     <button class="card-audio-btn fc-audio-circle" onclick="event.stopPropagation(); speakWord('book')">
-                      <img src="assets/icons/audio_play_btn.png" alt="Nghe phát âm" />
+                      <img src="assets/icons/audio_play_btn.webp" alt="Nghe phát âm" />
                     </button>
                     <span class="fc-audio-caption">Nghe phát âm</span>
                   </div>
@@ -1618,7 +1899,7 @@
                     <div class="fc-lang-label">
                       <span>Tiếng Việt</span>
                       <button class="fc-bookmark-btn" onclick="event.stopPropagation(); toggleBookmark(this)">
-                        <img src="assets/icons/action_bookmark.png" alt="Lưu vào ghi chú" />
+                        <img src="assets/icons/action_bookmark.webp" alt="Lưu vào ghi chú" />
                       </button>
                     </div>
                     <h2 class="card-word-vi">quyển sách</h2>
@@ -1632,18 +1913,18 @@
               </div>
 
               <div class="flashcard-instruction fc-flip-below">
-                <img src="assets/icons/action_flip.png" alt="" />
+                <img src="assets/icons/action_flip.webp" alt="" />
                 <span>Chạm vào thẻ để lật</span>
               </div>
 
               <!-- Điều hướng < 3/20 > -->
               <div class="fc-nav-row">
                 <button class="fc-nav-arrow fc-nav-arrow-img" onclick="prevFlashcard()">
-                  <img src="assets/icons/arrow_prev_btn.png" alt="Trước" />
+                  <img src="assets/icons/arrow_prev_btn.webp" alt="Trước" />
                 </button>
                 <span class="fc-nav-counter">3 / 20</span>
                 <button class="fc-nav-arrow fc-nav-arrow-img" onclick="nextCard('skip')">
-                  <img src="assets/icons/arrow_next_btn.png" alt="Tiếp" />
+                  <img src="assets/icons/arrow_next_btn.webp" alt="Tiếp" />
                 </button>
               </div>
 
@@ -1670,12 +1951,12 @@
               </button>
               <h2 class="fc-screen-title pron-screen-title">Phát âm</h2>
               <button class="icon-btn" onclick="openModal('modal-mistakes')">
-                <img src="assets/icons/action_settings.png" alt="Cài đặt" />
+                <img src="assets/icons/action_settings.webp" alt="Cài đặt" />
               </button>
             </header>
 
             <div class="fc-progress-strip">
-              <img src="assets/icons/flashcard_set_tag.png" alt="" class="fc-set-icon" />
+              <img src="assets/icons/flashcard_set_tag.webp" alt="" class="fc-set-icon" />
               <div class="fc-title-stack">
                 <div class="pron-title-row">
                   <span>Giao tiếp hằng ngày</span>
@@ -1696,7 +1977,7 @@
                     <div class="pron-card-top">
                       <span class="pron-sublabel">Từ cần luyện</span>
                       <button class="fc-bookmark-btn" onclick="toggleBookmark(this)">
-                        <img src="assets/icons/pron_bookmark.png" alt="Lưu vào ghi chú" />
+                        <img src="assets/icons/pron_bookmark.webp" alt="Lưu vào ghi chú" />
                       </button>
                     </div>
                     <h2 class="pron-word">book</h2>
@@ -1705,7 +1986,7 @@
                     <!-- Nút nghe mẫu + speed selector -->
                     <div class="pron-audio-controls">
                       <button class="btn-listen-sample" onclick="speakWord('book', 1.0)">
-                        <img src="assets/icons/pron_listen_circle.png" alt="listen" />
+                        <img src="assets/icons/pron_listen_circle.webp" alt="listen" />
                         <span>Nghe mẫu</span>
                       </button>
                       <select class="speed-select" id="pron-speed" onchange="changeSpeechSpeed(this.value)">
@@ -1725,7 +2006,7 @@
                   <!-- Nút Micro lớn màu cam + sóng âm -->
                   <div class="mic-button-wrapper">
                     <button class="big-mic-btn" id="pron-mic-btn" onclick="startPronunciationCheck()">
-                      <img src="assets/icons/pron_mic_circle.png" alt="Mic" />
+                      <img src="assets/icons/pron_mic_circle.webp" alt="Mic" />
                     </button>
                     <!-- Waveform animation -->
                     <div class="waveform-anim" id="pron-waveform">
@@ -1767,10 +2048,10 @@
                   <!-- Các nút sau khi ghi âm -->
                   <div class="result-actions-row">
                     <button class="btn-secondary btn-sm btn-icon-sm" onclick="speakWord('book')">
-                      <img src="assets/icons/pron_listen_circle.png" alt="" /> Nghe lại
+                      <img src="assets/icons/pron_listen_circle.webp" alt="" /> Nghe lại
                     </button>
                     <button class="btn-secondary btn-sm btn-icon-sm" onclick="startPronunciationCheck()">
-                      <img src="assets/icons/pron_mic_circle.png" alt="" /> Thu lại
+                      <img src="assets/icons/pron_mic_circle.webp" alt="" /> Thu lại
                     </button>
                   </div>
 
@@ -1809,12 +2090,12 @@
               </button>
               <h2 class="fc-screen-title pron-screen-title" id="choose-screen-title">Chọn nghĩa</h2>
               <button class="icon-btn" onclick="openModal('modal-mistakes')">
-                <img src="assets/icons/action_settings.png" alt="Cài đặt" />
+                <img src="assets/icons/action_settings.webp" alt="Cài đặt" />
               </button>
             </header>
 
             <div class="fc-progress-strip">
-              <img src="assets/icons/flashcard_set_tag.png" alt="" class="fc-set-icon" />
+              <img src="assets/icons/flashcard_set_tag.webp" alt="" class="fc-set-icon" />
               <div class="fc-title-stack">
                 <div class="pron-title-row">
                   <span>Giao tiếp hằng ngày</span>
@@ -1835,13 +2116,13 @@
                     <div class="cq-card-top">
                       <span class="cq-sublabel">Chọn nghĩa của từ</span>
                       <button class="fc-bookmark-btn" onclick="toggleBookmark(this)">
-                        <img src="assets/icons/pron_bookmark.png" alt="Lưu vào ghi chú" />
+                        <img src="assets/icons/pron_bookmark.webp" alt="Lưu vào ghi chú" />
                       </button>
                     </div>
                     <div class="cq-word-flex">
                       <h2>book</h2>
                       <button class="cq-audio-btn" onclick="speakWord('book')">
-                        <img src="assets/icons/pron_listen_circle.png" alt="Nghe" />
+                        <img src="assets/icons/pron_listen_circle.webp" alt="Nghe" />
                       </button>
                     </div>
                     <span class="cq-ipa">/bʊk/</span>
@@ -1938,12 +2219,12 @@
               </button>
               <h2 class="fc-screen-title pron-screen-title">Gõ từ</h2>
               <button class="icon-btn" onclick="openModal('modal-mistakes')">
-                <img src="assets/icons/action_settings.png" alt="Cài đặt" />
+                <img src="assets/icons/action_settings.webp" alt="Cài đặt" />
               </button>
             </header>
 
             <div class="fc-progress-strip">
-              <img src="assets/icons/flashcard_set_tag.png" alt="" class="fc-set-icon" />
+              <img src="assets/icons/flashcard_set_tag.webp" alt="" class="fc-set-icon" />
               <div class="fc-title-stack">
                 <div class="pron-title-row">
                   <span>Giao tiếp hằng ngày</span>
@@ -2004,12 +2285,12 @@
               </button>
               <h2 class="fc-screen-title pron-screen-title">Nghe viết</h2>
               <button class="icon-btn" onclick="openModal('modal-mistakes')">
-                <img src="assets/icons/action_settings.png" alt="Cài đặt" />
+                <img src="assets/icons/action_settings.webp" alt="Cài đặt" />
               </button>
             </header>
 
             <div class="fc-progress-strip">
-              <img src="assets/icons/flashcard_set_tag.png" alt="" class="fc-set-icon" />
+              <img src="assets/icons/flashcard_set_tag.webp" alt="" class="fc-set-icon" />
               <div class="fc-title-stack">
                 <div class="pron-title-row">
                   <span>Giao tiếp hằng ngày</span>
@@ -2031,7 +2312,7 @@
                       <span></span><span></span><span></span><span></span><span></span>
                     </div>
                     <button class="big-speaker-btn" onclick="speakWord('book', currentDictationSpeed)">
-                      <img src="assets/icons/pron_listen_circle.png" alt="Speaker" />
+                      <img src="assets/icons/pron_listen_circle.webp" alt="Speaker" />
                     </button>
                     <div class="sound-wave-right">
                       <span></span><span></span><span></span><span></span><span></span>
@@ -2079,12 +2360,12 @@
               </button>
               <h2 class="fc-screen-title pron-screen-title">Chọn từ</h2>
               <button class="icon-btn" onclick="openModal('modal-mistakes')">
-                <img src="assets/icons/action_settings.png" alt="Cài đặt" />
+                <img src="assets/icons/action_settings.webp" alt="Cài đặt" />
               </button>
             </header>
 
             <div class="fc-progress-strip">
-              <img src="assets/icons/flashcard_set_tag.png" alt="" class="fc-set-icon" />
+              <img src="assets/icons/flashcard_set_tag.webp" alt="" class="fc-set-icon" />
               <div class="fc-title-stack">
                 <div class="pron-title-row">
                   <span>Giao tiếp hằng ngày</span>
@@ -2104,7 +2385,7 @@
                 <h3 class="context-sentence">
                   "I want to buy a <span class="blank-word-slot">_______</span> to read tonight."
                 </h3>
-                <img class="bookstore-img" src="assets/icons/bookstore_illustration.png" alt="Bookstore" />
+                <img class="bookstore-img" src="assets/icons/bookstore_illustration.webp" alt="Bookstore" />
 
                 <!-- 4 Lựa chọn dạng lưới 2 cột: A. book, B. chair, C. bottle, D. umbrella (PDF Trang 7) -->
                 <div class="options-grid-2col" id="complete-sentence-options">
@@ -2375,87 +2656,45 @@
              21. KHU VƯỜN / TRÒ CHƠI (GAMES)
              ========================================== -->
         <article class="screen" id="screen-games">
-          <div class="app-layout">
-            <header class="screen-header">
-              <h2>🌱 Khu vườn &amp; Trò chơi</h2>
-              <div class="shop-coins"><span class="live-coins-display">🪙 2,400</span></div>
+          <div class="app-layout bv-hub">
+            <header class="bv-hub-head">
+              <img class="bv-hub-logo" src="assets/logo.svg" alt="ChYHab" />
+              <div class="bv-hub-bar">
+                <button class="bv-icon-btn" onclick="goBack()" aria-label="Quay lại">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>
+                </button>
+                <h2>Trò chơi</h2>
+                <button class="bv-icon-btn" onclick="showScreen('screen-settings')" aria-label="Cài đặt">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+                </button>
+              </div>
             </header>
-            <div class="screen-scroll">
-              <!-- LIVING MASCOT GARDEN -->
-              <div class="garden-stage-card">
-                <div class="garden-stage-top">
-                  <span class="garden-lvl-badge" id="garden-level-badge">Cấp 2 · Cây Mầm Xanh</span>
-                  <span class="garden-water-badge" id="garden-water-count">💧 3 bình nước</span>
-                </div>
-                <div class="garden-visual" id="garden-plant-emoji">🌿</div>
-                <div class="garden-stage-title" id="garden-stage-title">Khu vườn học tập của Giang</div>
-                <div class="garden-stage-sub" id="garden-stage-sub">Học từ vựng &amp; tưới nước để cây nở hoa cùng ChY!</div>
-                <div class="progress-bar">
-                  <div class="progress-fill" id="garden-growth-bar" style="width: 45%;"></div>
-                </div>
-                <div class="garden-actions-row">
-                  <button class="btn-water-plant" onclick="waterGardenPlant()">💧 Tưới cây (+25% trưởng thành)</button>
-                </div>
-              </div>
-
-              <p class="study-subtitle">Ôn tập từ vựng &amp; ngữ pháp qua trò chơi phản xạ nhanh:</p>
-              <div class="games-grid">
-                <div class="game-card" onclick="openMatchGameModal()">
-                  <div class="game-img">🧩</div>
-                  <strong>Ghép đôi từ vựng</strong>
-                  <span>+30 XP · Chơi ngay</span>
-                </div>
-                <div class="game-card" onclick="openMicroTaskModal()">
-                  <div class="game-img">⚡</div>
-                  <strong>Đua 60 giây</strong>
-                  <span>+20 XP · Tốc độ</span>
-                </div>
-                <div class="game-card" onclick="showScreen('screen-practice-flashcard')">
-                  <div class="game-img">🃏</div>
-                  <strong>Lật thẻ trí nhớ</strong>
-                  <span>+20 XP · Flashcard</span>
-                </div>
-                <div class="game-card" onclick="openSrsReviewModal()">
-                  <div class="game-img">⏰</div>
-                  <strong>Ôn tập Thời điểm vàng</strong>
-                  <span>+25 XP · SRS</span>
-                </div>
-                <div class="game-card" onclick="showScreen('screen-grammar')">
-                  <div class="game-img">🧠</div>
-                  <strong>Đố vui Ngữ pháp</strong>
-                  <span>60 Units · A1–C2</span>
-                </div>
-                <div class="game-card" onclick="openInAppDialog('⚔️', 'Thách đấu Sinh viên 1v1', 'Chế độ đấu trí trực tiếp cùng bạn cùng lớp ENG204 sẽ mở khi kết nối máy chủ thời gian thực. Hiện tại bạn có thể luyện tốc độ với Đua 60 giây hoặc Ghép đôi từ vựng!')">
-                  <div class="game-img">⚔️</div>
-                  <strong>Thách đấu Sinh viên</strong>
-                  <span>PvP Đấu 1v1</span>
-                </div>
-              </div>
-              <div style="height: 90px;"></div>
-            </div>
-            <nav class="bottom-nav">
-              <button class="nav-btn" onclick="showScreen('screen-home')">
-                <img src="assets/3d_icons/nav_home_3d.png?v=10" alt="Home" />
-                <span>Trang chủ</span>
-              </button>
-              <button class="nav-btn" onclick="showScreen('screen-study')">
-                <img src="assets/3d_icons/nav_study_3d.png?v=10" alt="Study" />
-                <span>Học tập</span>
-              </button>
-              <button class="nav-btn active" onclick="showScreen('screen-games')">
-                <img src="assets/3d_icons/nav_games_3d.png?v=10" alt="Games" />
-                <span>Khu vườn</span>
-              </button>
-              <button class="nav-btn" onclick="showScreen('screen-shop')">
-                <img src="assets/3d_icons/nav_shop_3d.png?v=10" alt="Shop" />
-                <span>Cửa hàng</span>
-              </button>
-              <button class="nav-btn" onclick="showScreen('screen-profile')">
-                <img src="assets/3d_icons/nav_profile_3d.png?v=10" alt="Profile" />
-                <span>Hồ sơ</span>
-              </button>
-            </nav>
+            <div class="screen-scroll bv-hub-scroll" id="bv-hub-list"></div>
           </div>
+        </article>
+
+        <article class="screen" id="screen-bloomville">
+          <div class="bv-scene bv-garden" id="bv-garden-scene"><div class="bv-inner" id="bv-garden-inner"></div><div class="bv-modal-layer" id="bv-modal-layer"></div></div>
+        </article>
+
+        <article class="screen" id="screen-bv-home">
+          <div class="bv-scene bv-homebg" id="bv-home-scene"><div class="bv-inner" id="bv-home-inner"></div></div>
+        </article>
+
+        <article class="screen" id="screen-bv-upgrade">
+          <div class="bv-scene bv-upbg" id="bv-upgrade-scene"><div class="bv-inner" id="bv-upgrade-inner"></div></div>
+        </article>
+
+        <article class="screen" id="screen-bv-market">
+          <div class="bv-scene bv-homebg" id="bv-market-scene"><div class="bv-inner" id="bv-market-inner"></div><div class="bv-modal-layer" id="bv-market-modal"></div></div>
+        </article>
+
+        <article class="screen" id="screen-bv-friends">
+          <div class="bv-scene bv-homebg" id="bv-friends-scene"><div class="bv-inner" id="bv-friends-inner"></div><div class="bv-modal-layer" id="bv-friends-modal"></div></div>
+        </article>
+
+        <article class="screen" id="screen-bv-clan">
+          <div class="bv-scene bv-clanbg" id="bv-clan-scene"><div class="bv-inner" id="bv-clan-inner"></div><div class="bv-modal-layer" id="bv-clan-modal"></div></div>
         </article>
 
         <!-- ==========================================
@@ -2465,9 +2704,10 @@
           <div class="app-layout">
             <header class="screen-header">
               <h2>🛍️ Cửa hàng</h2>
-              <div class="shop-coins"><span class="live-coins-display">🪙 2,400 xu</span></div>
+              <button class="shop-coins cw-open" aria-label="Mở ví xu" onclick="ChyWallet.open()"><span class="live-coins-display">🪙 Ví xu</span></button>
             </header>
             <div class="screen-scroll">
+              <button class="cw-open wallet-entry" onclick="ChyWallet.open()">Tạo hoặc ghép ví xu thử</button>
               <div class="shop-tabs">
                 <button class="shop-tab active" onclick="filterShopCategory('all', this)">Tất cả</button>
                 <button class="shop-tab" onclick="filterShopCategory('mascot', this)">Linh vật</button>
@@ -2479,19 +2719,19 @@
             </div>
             <nav class="bottom-nav">
               <button class="nav-btn" onclick="showScreen('screen-home')">
-                <img src="assets/3d_icons/nav_home_3d.png?v=10" alt="Home" />
+                <img src="assets/3d_icons/nav_home_3d.webp?v=10" alt="Home" />
                 <span>Trang chủ</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-study')">
-                <img src="assets/3d_icons/nav_study_3d.png?v=10" alt="Study" />
+                <img src="assets/3d_icons/nav_study_3d.webp?v=10" alt="Study" />
                 <span>Học tập</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-games')">
-                <img src="assets/3d_icons/nav_games_3d.png?v=10" alt="Games" />
-                <span>Khu vườn</span>
+                <img src="assets/3d_icons/nav_games_3d.webp?v=10" alt="Games" />
+                <span>Trò chơi</span>
               </button>
               <button class="nav-btn active" onclick="showScreen('screen-shop')">
-                <img src="assets/3d_icons/nav_shop_3d.png?v=10" alt="Shop" />
+                <img src="assets/3d_icons/nav_shop_3d.webp?v=10" alt="Shop" />
                 <span>Cửa hàng</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-profile')">
@@ -2511,7 +2751,7 @@
               <div class="profile-top-row">
                 <h2>Hồ sơ</h2>
                 <button class="icon-btn white" onclick="showScreen('screen-settings')">
-                  <img src="assets/icons/action_settings.png" alt="settings" />
+                  <img src="assets/icons/action_settings.webp" alt="settings" />
                 </button>
               </div>
               <div class="profile-avatar-wrap">
@@ -2562,14 +2802,34 @@
                 </div>
               </section>
 
+              <!-- Biểu đồ Năng lực 6 Kỹ năng & Báo cáo học tập -->
+              <section class="home-block">
+                <div class="block-header">
+                  <h3>📊 Biểu đồ Năng lực 6 Kỹ năng</h3>
+                </div>
+                <div class="gl-card" style="margin-bottom:10px;">
+                  <div class="skill-bars-list" id="profile-skill-bars">
+                    <div class="skill-bar-row"><span class="skill-bar-label">Từ vựng</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:82%;background:#F97316;"></div></div><span class="skill-bar-pct">82%</span></div>
+                    <div class="skill-bar-row"><span class="skill-bar-label">Ngữ pháp</span><div class="skill-bar-track"><div class="skill-bar-fill" id="skill-bar-grammar" style="width:68%;background:#3B82F6;"></div></div><span class="skill-bar-pct" id="skill-pct-grammar">68%</span></div>
+                    <div class="skill-bar-row"><span class="skill-bar-label">Nghe hiểu</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:74%;background:#14B8A6;"></div></div><span class="skill-bar-pct">74%</span></div>
+                    <div class="skill-bar-row"><span class="skill-bar-label">Nói (AI)</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:79%;background:#EC4899;"></div></div><span class="skill-bar-pct">79%</span></div>
+                    <div class="skill-bar-row"><span class="skill-bar-label">Đọc hiểu</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%;background:#8B5CF6;"></div></div><span class="skill-bar-pct">85%</span></div>
+                    <div class="skill-bar-row"><span class="skill-bar-label">Viết (CEFR)</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:76%;background:#22C55E;"></div></div><span class="skill-bar-pct">76%</span></div>
+                  </div>
+                  <button class="btn-primary btn-block" style="margin-top:14px;padding:11px;font-size:13px;" onclick="openStudentReportModal()">
+                    📄 Xuất Báo Cáo Tiến Độ Học Tập (Nộp GV)
+                  </button>
+                </div>
+              </section>
+
               <!-- Huy hiệu -->
               <section class="home-block">
                 <div class="block-header"><h3>🏅 Bộ sưu tập huy hiệu</h3></div>
                 <div class="medals-row">
-                  <div class="medal earned"><img src="assets/icons/reward_streak.png" alt="7 ngày"/><span>Chuỗi 7 ngày</span></div>
-                  <div class="medal earned"><img src="assets/icons/reward_medal.png" alt="1000 từ"/><span>1,000 Từ vựng</span></div>
-                  <div class="medal earned"><img src="assets/icons/reward_trophy.png" alt="Top 15"/><span>Top 15 Tuần</span></div>
-                  <div class="medal"><img src="assets/icons/reward_ranking.png" alt="Top 3"/><span>Chinh phục B2</span></div>
+                  <div class="medal earned"><img src="assets/icons/reward_streak.png?v=2" alt="7 ngày"/><span>Chuỗi 7 ngày</span></div>
+                  <div class="medal earned"><img src="assets/icons/reward_medal.png?v=2" alt="1000 từ"/><span>1,000 Từ vựng</span></div>
+                  <div class="medal earned"><img src="assets/icons/reward_trophy.png?v=2" alt="Top 15"/><span>Top 15 Tuần</span></div>
+                  <div class="medal"><img src="assets/icons/reward_ranking.png?v=2" alt="Top 3"/><span>Chinh phục B2</span></div>
                 </div>
               </section>
 
@@ -2578,19 +2838,19 @@
 
             <nav class="bottom-nav">
               <button class="nav-btn" onclick="showScreen('screen-home')">
-                <img src="assets/3d_icons/nav_home_3d.png?v=10" alt="Home" />
+                <img src="assets/3d_icons/nav_home_3d.webp?v=10" alt="Home" />
                 <span>Trang chủ</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-study')">
-                <img src="assets/3d_icons/nav_study_3d.png?v=10" alt="Study" />
+                <img src="assets/3d_icons/nav_study_3d.webp?v=10" alt="Study" />
                 <span>Học tập</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-games')">
-                <img src="assets/3d_icons/nav_games_3d.png?v=10" alt="Games" />
-                <span>Khu vườn</span>
+                <img src="assets/3d_icons/nav_games_3d.webp?v=10" alt="Games" />
+                <span>Trò chơi</span>
               </button>
               <button class="nav-btn" onclick="showScreen('screen-shop')">
-                <img src="assets/3d_icons/nav_shop_3d.png?v=10" alt="Shop" />
+                <img src="assets/3d_icons/nav_shop_3d.webp?v=10" alt="Shop" />
                 <span>Cửa hàng</span>
               </button>
               <button class="nav-btn active" onclick="showScreen('screen-profile')">
@@ -2673,7 +2933,7 @@
             <div class="screen-scroll">
               <div class="notif-list">
                 <div class="notif-item unread" onclick="showScreen('screen-practice-flashcard')">
-                  <img src="assets/icons/reward_streak.png" alt="Streak" class="notif-icon" />
+                  <img src="assets/icons/reward_streak.png?v=2" alt="Streak" class="notif-icon" />
                   <div class="notif-content">
                     <strong>Giữ vững chuỗi 7 ngày! 🔥</strong>
                     <p>Chỉ còn 4 phút học để hoàn thành mục tiêu hôm nay.</p>
@@ -2741,6 +3001,10 @@
                     <span>Âm thanh chúc mừng SFX</span>
                     <label class="toggle"><input type="checkbox" checked id="toggle-sfx" onchange="saveSettingsFromUI()" /><span class="toggle-slider"></span></label>
                   </div>
+                  <div class="settings-item">
+                    <span>🌙 Giao diện Ban đêm (Dark Mode)</span>
+                    <label class="toggle"><input type="checkbox" id="toggle-darkmode" onchange="toggleDarkMode(this.checked)" /><span class="toggle-slider"></span></label>
+                  </div>
                 </div>
 
                 <div class="settings-group">
@@ -2793,9 +3057,29 @@
               </button>
             </div>
 
-            <div class="modal-actions">
-              <button class="btn-primary btn-block" onclick="startAiSyllabusAnalysis()">
-                🤖 AI Phân Tích & Tạo Lộ Trình Môn Học
+            <!-- MÁY TẠO BÀI HỌC AI TỨC THÌ TỪ VĂN BẢN / ĐỀ CƯƠNG BẤT KỲ -->
+            <div class="syllabus-paste-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:12.5px;color:#0F172A;">⚡ Dán đoạn đề cương / bài đọc tiếng Anh bất kỳ:</strong>
+                <button class="btn-sample-fill" style="font-size:11px;padding:4px 8px;" onclick="fillSampleSyllabusText()">📋 Dán mẫu học thuật</button>
+              </div>
+              <textarea id="syllabus-raw-text" class="syllabus-textarea" placeholder="Dán bất kỳ đoạn văn tiếng Anh nào từ slide bài giảng, giáo trình hoặc đề cương môn học... AI sẽ tự động trích xuất từ vựng mới, IPA và tạo ngay Flashcard &amp; Quiz!"></textarea>
+              <button class="btn-primary btn-block" style="padding:10px 14px;font-size:13px;" onclick="extractVocabFromSyllabusText()">
+                🤖 AI Bóc Tách Từ Vựng &amp; Tạo Bài Học (5s)
+              </button>
+
+              <div class="extracted-vocab-results hidden" id="extracted-vocab-results">
+                <strong style="font-size:12.5px;color:#14532D;" id="extracted-vocab-title">✅ Đã tạo xong bộ từ vựng mới:</strong>
+                <div id="extracted-vocab-list" style="margin:8px 0;display:flex;flex-direction:column;gap:6px;"></div>
+                <button class="btn-primary btn-block" style="padding:10px;font-size:12.5px;background:#16A34A;" onclick="startStudyingExtractedWords()">
+                  Học bộ từ vừa trích xuất ngay (Flashcard &amp; Quiz) 🚀
+                </button>
+              </div>
+            </div>
+
+            <div class="modal-actions" style="margin-top:10px;">
+              <button class="btn-secondary btn-block" onclick="startAiSyllabusAnalysis()">
+                Mở Thư Viện Giáo Trình →
               </button>
             </div>
           </div>
@@ -2921,13 +3205,56 @@
         <div class="modal-sheet">
           <div class="sheet-handle"></div>
           <div class="modal-header">
-            <h3>🧩 Ghép đôi Từ &amp; Nghĩa</h3>
+            <h3>🧩 Word Flip</h3>
             <button class="modal-close-btn" onclick="closeModal('modal-match-game')">✕</button>
           </div>
           <div class="modal-body">
             <p class="modal-desc" id="match-game-status">Chọn cặp từ tiếng Anh và nghĩa tiếng Việt tương ứng (0/4 cặp):</p>
             <div class="match-game-grid" id="match-game-grid"></div>
             <button class="btn-secondary btn-block" style="margin-top:8px;" onclick="initMatchGame()">🔄 Chơi bộ từ mới</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 7: Đấu Trường Sinh Viên 1v1 (Playable Speed PvP) -->
+      <div class="modal-backdrop hidden" id="modal-pvp">
+        <div class="modal-sheet">
+          <div class="sheet-handle"></div>
+          <div class="modal-header">
+            <h3>⚔️ Đấu Trường Tốc Độ 1v1 (Lớp ENG204)</h3>
+            <button class="modal-close-btn" onclick="closePvpArenaModal()">✕</button>
+          </div>
+          <div class="modal-body">
+            <div class="pvp-scoreboard">
+              <div class="pvp-fighter">
+                <strong>Bạn (Hương Giang)</strong>
+                <span class="pvp-score-num" id="pvp-my-score">0</span>
+              </div>
+              <span class="pvp-vs-badge" id="pvp-round-label">Câu 1/5</span>
+              <div class="pvp-fighter opponent">
+                <strong id="pvp-opp-name">Minh Anh (Top 1)</strong>
+                <span class="pvp-score-num" id="pvp-opp-score">0</span>
+              </div>
+            </div>
+            <div id="pvp-arena-body"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 8: Báo Cáo Tiến Độ Học Tập Sinh Viên (Printable Certificate) -->
+      <div class="modal-backdrop hidden" id="modal-report">
+        <div class="modal-sheet">
+          <div class="sheet-handle"></div>
+          <div class="modal-header">
+            <h3>📄 Báo Cáo Tiến Độ Học Tập Sinh Viên</h3>
+            <button class="modal-close-btn" onclick="closeModal('modal-report')">✕</button>
+          </div>
+          <div class="modal-body">
+            <div class="report-cert-card" id="student-report-card"></div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-secondary" style="flex:1;padding:11px;" onclick="closeModal('modal-report')">Đóng</button>
+              <button class="btn-primary" style="flex:1;padding:11px;" onclick="window.print()">🖨️ In / Lưu PDF</button>
+            </div>
           </div>
         </div>
       </div>
@@ -2942,10 +3269,43 @@
         </div>
       </div>
 
+      <!-- Game dialogs live inside the phone frame so they keep the phone shape. -->
+      <dialog id="practice" aria-labelledby="practice-title">
+        <header><h2 id="practice-title"></h2><button aria-label="Đóng" onclick="this.closest('dialog').close()">✕</button></header>
+        <section></section>
+      </dialog>
+      <dialog id="word-flip" aria-label="Word Flip" lang="en"></dialog>
+      <dialog id="arcade" aria-label="ChYHab" lang="en"></dialog>
     </div> <!-- /#phone-frame -->
   </main> <!-- /#app-container -->
 
+  <script>
+    // Dialogs inside #phone-frame open non-modally so the game keeps the phone shape instead of covering the whole window.
+    (function(){const modal=HTMLDialogElement.prototype.showModal;
+      HTMLDialogElement.prototype.showModal=function(){return this.closest('#phone-frame')?this.show():modal.call(this);};})();
+  </script>
   <script src="js/data.js?v=1"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/game-pool.js"></script>
+  <script src="js/word-flip.js"></script>
+  <script src="js/game-rewards.js"></script>
+  <script src="js/wallet.js"></script>
+  <script src="js/flip-rules.js"></script>
+  <script src="js/flip-online.js"></script>
+  <script src="js/word-flip-game.js?v=2"></script>
+  <script src="js/app.js?v=10"></script>
+  <script src="js/arcade.js?v=2"></script>
+  <script src="js/buddy-feedback.js"></script>
+  <script src="js/buddy-local.js"></script>
+  <script src="js/buddy.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="bloomville/config.js?v=1"></script>
+  <script src="bloomville/js/hub.js?v=1"></script>
+  <script src="bloomville/js/state.js?v=3"></script>
+  <script src="bloomville/js/garden.js?v=6"></script>
+  <script src="bloomville/js/daily.js?v=2"></script>
+  <script src="bloomville/js/net.js?v=1"></script>
+  <script src="bloomville/js/market_friends.js?v=2"></script>
+  <script src="bloomville/js/clan.js?v=5"></script>
+<script src="js/nvu-learning-engine.js"></script><script src="js/nvu-coach.js"></script><script src="js/nvu-game-progression.js"></script><script src="js/nvu-evidence.js"></script><script src="js/nvu-beta-hub.js"></script>
 </body>
 </html>

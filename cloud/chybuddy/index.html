@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#b6e4ff">
+  <title>ChyBuddy · ChYHab</title>
+  <link rel="icon" href="sprout.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/practice.css">
+  <link rel="stylesheet" href="css/arcade.css">
+  <link rel="stylesheet" href="css/buddy.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <dialog id="arcade" lang="en" aria-label="ChyBuddy" data-tab-history>
+    <div class="stage" tabindex="-1"></div>
+    <footer lang="vi">
+      <p id="practice-set"></p>
+      <p>Hội thoại mẫu · Chỉ lưu trong thẻ này</p>
+    </footer>
+  </dialog>
+  <dialog id="practice" aria-labelledby="practice-title">
+    <header><h2 id="practice-title"></h2><button aria-label="Đóng">✕</button></header>
+    <section></section>
+  </dialog>
+  <noscript>Hãy bật JavaScript để thử ChyBuddy.</noscript>
+  <script src="js/words.js"></script>
+  <script src="js/game-pool.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/buddy-feedback.js"></script>
+  <script src="demo.js"></script>
+  <script src="js/buddy.js"></script>
+</body>
+</html>

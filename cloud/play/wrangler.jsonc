@@ -1,0 +1,65 @@
+{
+  "name": "chyhab-play",
+  "main": "worker.mjs",
+  "upload_source_maps": false,
+  "observability": {
+    "enabled": false
+  },
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": {
+    "command": "node build.cjs",
+    "watch_dir": [
+      "../../js", "../../css", "../../wallet", "../../assets",
+      "../../match.cjs", "../../flip-room.cjs", "../../duel.cjs",
+      "./worker.mjs", "./build.cjs", "./play.js", "./play.css", "./index.html", "./_headers"
+    ]
+  },
+  "assets": {
+    "directory": "./.site",
+    "not_found_handling": "none"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BANK",
+        "class_name": "TrialBank"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "TrialBank"
+      ]
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "ACCOUNT_LIMIT",
+      "namespace_id": "26122105",
+      "simple": {
+        "limit": 20,
+        "period": 60
+      }
+    },
+    {
+      "name": "ROOM_LIMIT",
+      "namespace_id": "26122106",
+      "simple": {
+        "limit": 45,
+        "period": 60
+      }
+    },
+    {
+      "name": "PLAY_LIMIT",
+      "namespace_id": "26122107",
+      "simple": {
+        "limit": 360,
+        "period": 60
+      }
+    }
+  ]
+}

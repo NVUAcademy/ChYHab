@@ -1,0 +1,19 @@
+* {box-sizing:border-box}
+body {margin:0;padding:clamp(8px,3vh,28px) 10px;color:#202b43;background:linear-gradient(160deg,#fff4db,#ffefe4 46%,#eff9f5);font:16px/1.45 "Segoe UI",system-ui,sans-serif;min-height:100dvh}
+main {margin:auto;padding:clamp(13px,4vw,24px);max-width:450px;border-radius:26px;background:white;box-shadow:0 15px 45px #56370911}
+main header {display:flex;align-items:center;justify-content:space-between;color:#59657b}
+main header span {font-weight:900;color:#b44209;letter-spacing:-.4px}
+h1 {font-size:30px;letter-spacing:-1px;margin:12px 0}
+button {font:inherit;cursor:pointer;border-radius:16px;padding:10px;border:2px solid transparent;min-height:46px;touch-action:manipulation}
+button:focus-visible {outline:3px solid #2166c5;outline-offset:1px}
+#practice-set {width:100%;font-size:14px;color:#8f380c;font-weight:700;background:#fff2dc;margin:0}
+main p,footer {font-size:14px;color:#57657a}
+footer {font-size:12px;text-align:center;margin-top:14px}
+#match-game-status {font-size:14px;font-weight:700;color:#254760}
+.match-game-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.match-tile {border-color:#dce3eb;background:white;color:#1c2941;font-weight:750;font-size:clamp(14px,4vw,17px);box-shadow:0 2px #dce3eb}
+.match-tile.selected {background:#fff4e4;border-color:#e56a21;box-shadow:0 2px #e56a21;color:#8f380c}
+.match-tile.matched {background:#dff9e8;color:#186336;border-color:#82d9a6;box-shadow:none;cursor:default}
+.match-tile.wrong-flash {background:#ffe2e1;color:#9b1928;border-color:#d43d47}
+#another {width:100%;color:white;background:#b64109;font-weight:750;box-shadow:0 3px #852d09}
+@media(max-height:650px) {h1 {font-size:24px;margin:6px 0} main p {margin:8px 0} body {padding:7px}}

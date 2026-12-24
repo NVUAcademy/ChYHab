@@ -1,0 +1,22 @@
+* {box-sizing:border-box;margin:0}
+body {min-height:100dvh;background:linear-gradient(#beeaff,#fff6e8 62%,#dcf4c8);font-family:"Segoe UI",system-ui,sans-serif}
+#arcade {position:relative;box-shadow:0 0 60px #42697a24}
+#arcade .stage:focus {outline:none}
+#arcade.intro .stage {min-height:0;padding-bottom:0}
+#arcade.intro .brand {left:5%;top:4%;font-size:5.4cqw}
+#arcade.intro .stage>.sprite {width:min(71cqw,33dvh);margin-top:18dvh}
+#arcade.intro .orange {margin-top:7dvh}
+#arcade:not(.intro) footer {display:none}
+#arcade footer {width:88%;margin:3dvh auto 14px}
+#arcade #practice-set {margin:0;padding:8px 16px;font-size:14px;color:#80370b;background:#fffcf4ed;text-wrap:balance}
+#arcade footer p {display:table;margin:10px auto 0;padding:6px 12px;font:600 13px/1.4 "Segoe UI",system-ui,sans-serif;color:#62452f;background:#fff8eced}
+#arcade .messages {overscroll-behavior:contain}
+#arcade .chatbar {background:#ffffffd9}
+#arcade form input {font-size:16px}
+@media(max-height:620px) {
+  #arcade.intro .stage>.sprite {margin-top:13dvh}
+  #arcade.intro .orange {margin-top:5dvh}
+  #arcade:not(.intro).garden .stage>.sprite {width:29%;margin-top:5dvh}
+  #arcade.roles .role {margin-block:4px}
+  #arcade.roles .role .sprite {width:min(22%,10dvh)}
+}

@@ -3,11 +3,15 @@
 Crop and process Sheet 2 (Black bg) with smooth alpha transparency
 """
 import os
+from pathlib import Path
+import sys
 from PIL import Image, ImageDraw
 import numpy as np
 
-out_dir = r'd:\duan\chyhab-app\assets\3d_icons'
-p2 = r'C:/Users/KengStore/.gemini/antigravity/brain/02fc3284-31b9-4233-8afe-b5b48a23ded5/.user_uploaded/media_1794903641218_24ba594d.jpg'
+out_dir = str(Path(__file__).resolve().parent / 'assets' / '3d_icons')
+if len(sys.argv) != 2:
+    raise SystemExit('Usage: python crop_sheet2.py <authorized-source-image>')
+p2 = sys.argv[1]
 im2 = Image.open(p2).convert('RGB')
 arr2 = np.array(im2, dtype=np.float32)
 

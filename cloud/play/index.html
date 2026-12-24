@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi" data-wallet-trial>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fffcf2">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ChyHab · Sân chơi từ vựng</title>
+  <link rel="icon" href="sprout.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/game-font.css">
+  <link rel="stylesheet" href="css/arcade.css">
+  <link rel="stylesheet" href="css/meteor.css">
+  <link rel="stylesheet" href="css/buddy.css">
+  <link rel="stylesheet" href="css/word-flip.css">
+  <link rel="stylesheet" href="css/practice.css">
+  <link rel="stylesheet" href="css/wallet.css">
+  <link rel="stylesheet" href="play.css">
+</head>
+<body>
+  <main class="play">
+    <header class="play-bar">
+      <div class="play-logo">ChyHab<img src="sprout.svg" alt=""><small>Bản thử</small></div>
+      <button id="purse"><span aria-hidden="true">✪</span> <b id="balance">Ví xu</b> <i>›</i></button>
+    </header>
+    <section class="welcome">
+      <img id="companion" alt="" src="assets/mascots/chy_waving.png">
+      <div><h1>Sân chơi từ vựng</h1>
+      <p id="account-note">Tạo ví thử để nhận xu và chơi 1v1.</p></div>
+      <button id="shop">Cửa hàng <span>↗</span></button>
+    </section>
+    <section class="play-set" aria-label="Bộ từ chung">
+      <div><b id="track">Global Success</b><span id="selection"></span></div>
+      <nav><button id="study">Ôn thẻ</button><p id="practice-set"></p></nav>
+    </section>
+    <section class="games" aria-label="Trò chơi">
+      <button class="game-tile meteor" id="meteor">
+        <span class="art"><i></i></span>
+        <span class="label"><b>Meteor Blast</b><small>Single · 1v1</small></span>
+        <span class="go" aria-hidden="true">▶</span>
+      </button>
+      <button class="game-tile flip" id="flip">
+        <span class="art"><i></i></span>
+        <span class="label"><b>Word Flip</b><small>Single · 1v1 · Quick</small></span>
+        <span class="go" aria-hidden="true">▶</span>
+      </button>
+      <button class="game-tile buddy" id="buddy">
+        <span class="art"><i></i></span>
+        <span class="label"><b>ChyBuddy</b><small>Hội thoại mẫu</small></span>
+        <span class="go" aria-hidden="true">▶</span>
+      </button>
+    </section>
+    <footer>
+      <strong>Chỉ dùng dữ liệu giả.</strong> Xu thử không có giá trị tiền mặt.
+      <details><summary>Chơi cùng bạn và quyền riêng tư</summary>
+        <p>Mỗi người tạo ví thử riêng. Chọn cùng trò chơi, vào 1v1 và gửi mã phòng cho bạn. Ghép máy chỉ dành cho hai thiết bị dùng chung một ví.</p>
+        <p>Máy chủ thử lưu ví ẩn danh, vật phẩm, lịch sử xu và phiên chơi. Khi chơi, máy chủ nhận mã từ và thao tác trong trò chơi để chấm kết quả. Chọn bộ từ và lịch sử ChyBuddy chỉ lưu trong thẻ trình duyệt này.</p>
+        <p>ChyBuddy dùng kịch bản có sẵn. Không có kết nối đến mô hình AI. Không nhập thông tin học sinh hoặc chia sẻ mã ví.</p>
+      </details>
+    </footer>
+  </main>
+  <dialog id="practice" aria-labelledby="practice-title">
+    <header><h2 id="practice-title"></h2><button aria-label="Đóng">✕</button></header><section></section>
+  </dialog>
+  <dialog id="word-flip" aria-label="Word Flip" lang="en"></dialog>
+  <dialog id="arcade" aria-label="ChyHab" data-tab-history lang="en"></dialog>
+  <dialog id="modal-match-game" aria-labelledby="quick-title">
+    <header><h2 id="quick-title">Word Flip · Quick match</h2><button id="end-quick" aria-label="Đóng">×</button></header>
+    <p>Ghép từ tiếng Anh với nghĩa tiếng Việt.</p>
+    <div id="match-game-status" role="status"></div>
+    <div id="match-game-grid"></div>
+    <button id="another">↻ Chơi bộ từ mới</button>
+  </dialog>
+  <script src="words.js"></script>
+  <script src="js/game-pool.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/game-rewards.js"></script>
+  <script src="js/wallet.js"></script>
+  <script src="js/word-flip.js"></script>
+  <script src="js/flip-rules.js"></script>
+  <script src="js/flip-online.js"></script>
+  <script src="js/word-flip-game.js"></script>
+  <script src="js/arcade.js"></script>
+  <script src="js/buddy-feedback.js"></script>
+  <script src="js/buddy.js"></script>
+  <script src="play.js"></script>
+</body>
+</html>
